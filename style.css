@@ -3735,3 +3735,385 @@ body.visualizer-theater .presentation-viewport {
 }
 
 
+
+/* =====================================================================
+   LEETCODE 1584 SLIDES (SLIDES 12 - 15)
+   ===================================================================== */
+.code-content.compact {
+  font-size: 0.78rem;
+  line-height: 1.5;
+  padding: 12px 14px;
+  overflow-y: auto;
+  overflow-x: auto;
+}
+
+.code-content.compact::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+.code-content.compact::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.25);
+  border-radius: 3px;
+}
+
+.code-copy-inline-btn {
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--text-3);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  padding: 2px 8px;
+  border-radius: 3px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.code-copy-inline-btn:hover {
+  color: var(--text-1);
+  border-color: var(--border-light);
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.lc-callout-box {
+  margin-top: 10px;
+  padding: 10px 14px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--accent);
+  border-radius: var(--radius-xs);
+  font-size: 0.84rem;
+  color: var(--text-2);
+  line-height: 1.5;
+}
+
+.lc-callout-box.optimal {
+  border-left-color: var(--accent-emerald);
+}
+
+.lc-step-pills {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.lc-step-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 8px 12px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xs);
+  font-size: 0.86rem;
+  line-height: 1.48;
+  color: var(--text-2);
+}
+
+.lc-step-badge {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--accent);
+  background: var(--accent-subtle);
+  border: 1px solid var(--border-accent);
+  padding: 2px 7px;
+  border-radius: 3px;
+  white-space: nowrap;
+  margin-top: 1px;
+}
+
+.lc-step-badge.emerald {
+  color: #34d399;
+  background: rgba(16, 185, 129, 0.1);
+  border-color: rgba(16, 185, 129, 0.35);
+}
+
+.lc-step-badge.rose {
+  color: #fb7185;
+  background: rgba(244, 63, 94, 0.08);
+  border-color: rgba(244, 63, 94, 0.3);
+}
+
+.lc-tag-best {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 3px;
+  background: rgba(16, 185, 129, 0.12);
+  border: 1px solid rgba(16, 185, 129, 0.35);
+  color: #34d399;
+}
+
+.minimal-table.lc-table-compact th {
+  padding: 11px 12px;
+  font-size: 0.78rem;
+  letter-spacing: 0.4px;
+}
+
+.minimal-table.lc-table-compact td {
+  padding: 11px 12px;
+  font-size: 0.86rem;
+  line-height: 1.48;
+}
+
+.minimal-table.lc-table-compact tr.row-highlight td {
+  background: rgba(16, 185, 129, 0.07);
+}
+
+.minimal-table.lc-table-compact tr.row-highlight-blue td {
+  background: rgba(59, 130, 246, 0.07);
+}
+
+.minimal-table.lc-table-compact tr.row-highlight-amber td {
+  background: rgba(245, 158, 11, 0.07);
+}
+
+/* Light mode overrides for Code Tabs & LeetCode Slides */
+[data-theme="light"] .code-tab-bar {
+  background: #f1f5f9;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+[data-theme="light"] .code-tab-btn {
+  color: #475569;
+}
+
+[data-theme="light"] .code-tab-btn:hover {
+  color: #0f172a;
+}
+
+[data-theme="light"] .code-tab-btn.active {
+  background: #ffffff;
+  color: #1d4ed8;
+  font-weight: 600;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
+}
+
+[data-theme="light"] .code-copy-inline-btn {
+  background: #ffffff;
+  border-color: #cbd5e1;
+  color: #475569;
+}
+
+[data-theme="light"] .code-copy-inline-btn:hover {
+  color: #0f172a;
+  background: #f8fafc;
+}
+
+[data-theme="light"] .lc-callout-box,
+[data-theme="light"] .lc-step-row {
+  background: #f8fafc;
+  border-color: #e2e8f0;
+  color: #334155;
+}
+
+[data-theme="light"] .lc-callout-box {
+  border-left-color: #2563eb;
+}
+
+[data-theme="light"] .lc-callout-box.optimal {
+  border-left-color: #059669;
+}
+
+[data-theme="light"] .lc-step-badge {
+  color: #1d4ed8;
+  background: #eff6ff;
+  border-color: #bfdbfe;
+}
+
+[data-theme="light"] .lc-step-badge.emerald,
+[data-theme="light"] .lc-tag-best {
+  color: #047857;
+  background: #ecfdf5;
+  border-color: #a7f3d0;
+}
+
+[data-theme="light"] .lc-step-badge.rose {
+  color: #be123c;
+  background: #fff1f2;
+  border-color: #fecdd3;
+}
+
+/* =====================================================================
+   LEETCODE 1584 INTERACTIVE VISUALIZER & LINE-BY-LINE CODE RUNNER
+   ===================================================================== */
+.lc-viz-state-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 34px;
+  padding: 5px 10px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xs);
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+}
+
+.lc-viz-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--text-2);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.lc-viz-pill strong {
+  color: var(--accent);
+}
+
+.lc-viz-pill.cost strong {
+  color: #34d399;
+}
+
+.lc-viz-canvas-box {
+  position: relative;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: radial-gradient(circle at 50% 40%, rgba(59, 130, 246, 0.08), rgba(9, 13, 22, 0.96));
+  overflow: hidden;
+}
+
+.lc-viz-svg {
+  width: 100%;
+  height: 192px;
+  display: block;
+}
+
+.lc-viz-legend {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 5px 8px;
+  border-top: 1px solid var(--border);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--text-3);
+  background: rgba(0, 0, 0, 0.22);
+}
+
+.lc-viz-narrative {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 6px 10px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--accent);
+  border-radius: var(--radius-xs);
+  font-size: 0.8rem;
+  line-height: 1.38;
+  color: var(--text-1);
+}
+
+.lc-viz-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.lc-viz-btn-group {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.lc-code-runner-content {
+  padding: 8px 0 !important;
+  max-height: 318px;
+  height: 318px;
+  overflow-y: auto;
+  overflow-x: auto;
+}
+
+.lc-code-line {
+  display: block;
+  white-space: pre;
+  height: 22px;
+  line-height: 22px;
+  padding: 0 12px 0 6px;
+  border-left: 3px solid transparent;
+  transition: background 0.14s ease, border-color 0.14s ease;
+}
+
+.lc-code-line.active-line {
+  background: rgba(37, 99, 235, 0.26);
+  border-left-color: #38bdf8;
+  color: #f8fafc;
+}
+
+.lc-line-num {
+  display: inline-block;
+  width: 26px;
+  color: #64748b;
+  user-select: none;
+  text-align: right;
+  margin-right: 10px;
+  font-size: 0.7rem;
+}
+
+.lc-code-line.active-line .lc-line-num {
+  color: #38bdf8;
+  font-weight: 700;
+}
+
+.lc-watch-bar {
+  margin-top: 8px;
+  padding: 6px 10px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xs);
+  font-family: var(--font-mono);
+  font-size: 0.73rem;
+  color: var(--text-2);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 32px;
+  overflow: hidden;
+}
+
+.lc-watch-bar code {
+  color: #38bdf8;
+  background: transparent;
+  padding: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Light Mode Overrides for LeetCode 1584 Visualizer */
+[data-theme="light"] .lc-viz-canvas-box {
+  background: radial-gradient(circle at 50% 40%, rgba(37, 99, 235, 0.06), #f8fafc);
+}
+
+[data-theme="light"] .lc-viz-legend {
+  background: #f1f5f9;
+  color: #475569;
+}
+
+[data-theme="light"] .lc-code-line.active-line {
+  background: rgba(37, 99, 235, 0.14);
+  border-left-color: #2563eb;
+  color: #0f172a;
+}
+
+[data-theme="light"] .lc-code-line.active-line .lc-line-num {
+  color: #2563eb;
+}
+
+[data-theme="light"] .lc-watch-bar code {
+  color: #0284c7;
+}

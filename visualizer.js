@@ -8,8 +8,8 @@
 const ALGO_CONFIGS = {
   kruskal: {
     id: 'kruskal',
-    name: 'Kruskal\'s Algorithm (MST + DSU)',
-    category: '08 / Interactive Visualizer',
+    name: 'Thuật toán Kruskal (MST + DSU)',
+    category: '08 / Trực quan hóa & Mô phỏng tương tác',
     description: 'Xây dựng Cây bao trùm nhỏ nhất bằng cách quét toàn bộ cạnh tăng dần, kết hợp Disjoint Set Union (DSU) nén đường đi để loại bỏ chu trình.',
     timeComp: 'O(E log E)',
     spaceComp: 'O(V)',
@@ -34,8 +34,8 @@ const ALGO_CONFIGS = {
   },
   prim: {
     id: 'prim',
-    name: 'Prim\'s Algorithm (Min-Heap + Cut Property)',
-    category: '08 / Interactive Visualizer',
+    name: 'Thuật toán Prim (Min-Heap + Cut Property)',
+    category: '08 / Trực quan hóa & Mô phỏng tương tác',
     description: 'Nuôi lớn một cây liên thông duy nhất từ 1 trạm gốc, liên tục kết nạp cạnh có chi phí nhỏ nhất băng qua lát cắt (Cut Property) bằng Min-Heap.',
     timeComp: 'O(E log V)',
     spaceComp: 'O(V)',
@@ -62,8 +62,8 @@ const ALGO_CONFIGS = {
   },
   boruvka: {
     id: 'boruvka',
-    name: 'Borůvka\'s Algorithm (Parallel Reduction)',
-    category: '08 / Interactive Visualizer',
+    name: 'Thuật toán Borůvka (Khử song song)',
+    category: '08 / Trực quan hóa & Mô phỏng tương tác',
     description: 'Thuật toán MST song song đầu tiên trong lịch sử (1926): Trong mỗi vòng lặp, mọi cụm đồng thời tìm cạnh rẻ nhất nối ra ngoài và gộp lại.',
     timeComp: 'O(E log V)',
     spaceComp: 'O(V + E)',
@@ -888,20 +888,20 @@ function switchAlgorithm(algoId) {
   const stackLabel = document.getElementById('stackLabel');
 
   if (algoId === 'kruskal') {
-    if (varPName) varPName.textContent = 'edge';
-    if (varTurnName) varTurnName.textContent = 'dsu_check';
-    if (varCrossName) varCrossName.textContent = 'weight';
-    if (stackLabel) stackLabel.textContent = 'MST EDGES:';
+    if (varPName) varPName.textContent = 'cạnh (edge)';
+    if (varTurnName) varTurnName.textContent = 'kiểm_tra_dsu';
+    if (varCrossName) varCrossName.textContent = 'trọng_số';
+    if (stackLabel) stackLabel.textContent = 'TẬP CẠNH MST:';
   } else if (algoId === 'prim') {
-    if (varPName) varPName.textContent = 'min_edge';
-    if (varTurnName) varTurnName.textContent = 'cut_check';
-    if (varCrossName) varCrossName.textContent = 'weight';
-    if (stackLabel) stackLabel.textContent = 'VISITED:';
+    if (varPName) varPName.textContent = 'cạnh_nhỏ_nhất';
+    if (varTurnName) varTurnName.textContent = 'kiểm_tra_cut';
+    if (varCrossName) varCrossName.textContent = 'trọng_số';
+    if (stackLabel) stackLabel.textContent = 'ĐÃ THĂM (VISITED):';
   } else if (algoId === 'boruvka') {
-    if (varPName) varPName.textContent = 'round';
-    if (varTurnName) varTurnName.textContent = 'parallel_op';
-    if (varCrossName) varCrossName.textContent = 'components';
-    if (stackLabel) stackLabel.textContent = 'CHEAPEST:';
+    if (varPName) varPName.textContent = 'vòng_lặp';
+    if (varTurnName) varTurnName.textContent = 'song_song';
+    if (varCrossName) varCrossName.textContent = 'số_cụm';
+    if (stackLabel) stackLabel.textContent = 'CẠNH RẺ NHẤT:';
   }
 
   // Generate Steps according to algorithm
@@ -981,7 +981,7 @@ function renderCurrentStep() {
   if (activeGutterEl) activeGutterEl.classList.add('active');
 
   const lineIndicator = document.getElementById('activeLineIndicator');
-  if (lineIndicator) lineIndicator.textContent = `Line ${String(step.line).padStart(2, '0')}`;
+  if (lineIndicator) lineIndicator.textContent = `Dòng ${String(step.line).padStart(2, '0')}`;
 
   // 2. Update State Bar Variables
   const varPEl = document.getElementById('varPVal');
@@ -1012,9 +1012,9 @@ function renderCurrentStep() {
   const stackTrailEl = document.getElementById('stackBadgeTrail');
   const stackLabelEl = document.getElementById('stackLabel');
   if (stackLabelEl) {
-    if (vizState.currentAlgo === 'kruskal') stackLabelEl.textContent = 'MST EDGES:';
-    else if (vizState.currentAlgo === 'prim') stackLabelEl.textContent = 'VISITED:';
-    else stackLabelEl.textContent = 'CHEAPEST:';
+    if (vizState.currentAlgo === 'kruskal') stackLabelEl.textContent = 'TẬP CẠNH MST:';
+    else if (vizState.currentAlgo === 'prim') stackLabelEl.textContent = 'ĐÃ THĂM (VISITED):';
+    else stackLabelEl.textContent = 'CẠNH RẺ NHẤT:';
   }
 
   if (stackTrailEl) {
@@ -1064,7 +1064,7 @@ function renderCurrentStep() {
   const counterEl = document.getElementById('stepCounterBadge');
   const scrubber = document.getElementById('stepScrubber');
   if (counterEl) {
-    counterEl.textContent = `Step ${String(vizState.stepIndex + 1).padStart(2, '0')} / ${String(vizState.steps.length).padStart(2, '0')}`;
+    counterEl.textContent = `Bước ${String(vizState.stepIndex + 1).padStart(2, '0')} / ${String(vizState.steps.length).padStart(2, '0')}`;
   }
   if (scrubber) {
     scrubber.max = vizState.steps.length - 1;
@@ -1541,7 +1541,7 @@ function startAutoPlay() {
   vizState.isPlaying = true;
   const playBtn = document.getElementById('ctrlAutoPlayBtn');
   if (playBtn) {
-    playBtn.textContent = '⏸ Pause';
+    playBtn.textContent = '⏸ Tạm dừng';
     playBtn.classList.add('playing');
   }
 
@@ -1563,7 +1563,7 @@ function pauseAutoPlay() {
   }
   const playBtn = document.getElementById('ctrlAutoPlayBtn');
   if (playBtn) {
-    playBtn.textContent = '▶ Auto Play';
+    playBtn.textContent = '▶ Tự động (Play)';
     playBtn.classList.remove('playing');
   }
 }
@@ -1685,7 +1685,7 @@ function setupViewControls() {
     isoBtn.addEventListener('click', () => {
       vizState.viewMode = vizState.viewMode === 'iso' ? '2d' : 'iso';
       if (isoBtnText) {
-        isoBtnText.textContent = vizState.viewMode === 'iso' ? '2.5D Isometric' : '2D Top-Down';
+        isoBtnText.textContent = vizState.viewMode === 'iso' ? '2.5D Isometric' : '2D Mặt phẳng';
       }
       isoBtn.classList.toggle('active', vizState.viewMode === 'iso');
       renderCurrentStep();
@@ -1698,7 +1698,7 @@ function setupViewControls() {
       vizState.layoutMode = vizState.layoutMode === 'split' ? 'stacked' : 'split';
       studioLayout.classList.toggle('stacked', vizState.layoutMode === 'stacked');
       if (layoutBtnText) {
-        layoutBtnText.textContent = vizState.layoutMode === 'split' ? 'Split View' : 'Stacked View';
+        layoutBtnText.textContent = vizState.layoutMode === 'split' ? 'Chia đôi (Split)' : 'Xếp dọc (Stacked)';
       }
       layoutBtn.classList.toggle('active', vizState.layoutMode === 'stacked');
     });
@@ -1716,7 +1716,7 @@ function setupViewControls() {
       theaterBtn.classList.toggle('active', vizState.theaterMode);
       const labelSpan = theaterBtn.querySelector('span:last-child');
       if (labelSpan) {
-        labelSpan.textContent = vizState.theaterMode ? 'Thoát Theater (Esc)' : 'Theater';
+        labelSpan.textContent = vizState.theaterMode ? 'Thoát Toàn cảnh (Esc)' : 'Toàn cảnh (Theater)';
       }
       const iconSpan = theaterBtn.querySelector('.btn-icon');
       if (iconSpan) {
