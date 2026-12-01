@@ -3037,6 +3037,32 @@ body.visualizer-theater .presentation-viewport {
   color: #34d399;
 }
 
+#slide-12 .slide-title {
+  font-size: clamp(1.65rem, 3vw, 2.1rem);
+  text-wrap: balance;
+}
+
+.lc-filter-bar {
+  display: grid;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.lc-filter-bar .filter-btn-group {
+  flex-wrap: wrap;
+}
+
+.lc-filter-bar .filter-pill {
+  min-height: 34px;
+  white-space: nowrap;
+}
+
+.lc-filter-tip {
+  color: var(--text-2);
+  font-size: 0.86rem;
+  line-height: 1.45;
+}
+
 .minimal-table.lc-table-compact th {
   padding: 11px 12px;
   font-size: 0.78rem;
