@@ -649,7 +649,7 @@ function buildBoruvkaSteps() {
 
   steps.push({
     line: 11,
-    vars: { p: '4 Cạnh Rẻ Nhất', turn: 'SONG SONG ✦', cross: '4.8, 5.5, 6.0, 9.1', stack: round1Cheapest.map(e => `${e.u}-${e.v}`) },
+    vars: { p: '4 Cạnh Rẻ Nhất', turn: 'SONG SONG', cross: '4.8, 5.5, 6.0, 9.1', stack: round1Cheapest.map(e => `${e.u}-${e.v}`) },
     watch: { 'cheapest[W01]': 'W01-D01 (4.8)', 'cheapest[D02]': 'D02-W02 (5.5)', 'cheapest[H01]': 'H01-D02 (6.0)', 'cheapest[W03]': 'W02-W03 (9.1)' },
     canvas: {
       nodes: nodes.map(n => ({ ...n, state: 'candidate' })),
@@ -1285,12 +1285,12 @@ function renderIsometricCanvas(cState) {
       if (isMst) {
         stroke = isLight ? '#059669' : '#34d399'; // Emerald MST
         strokeWidth = '4';
-        filter = 'url(#glowCyan)';
+        filter = 'url(#glowEdge)';
       } else if (isCandidate) {
         stroke = isLight ? '#0284c7' : '#00f0ff'; // Electric Cyan Candidate
         strokeWidth = '3.5';
         strokeDash = '6 4';
-        filter = 'url(#glowCyan)';
+        filter = 'url(#glowEdge)';
       } else if (isRejected) {
         stroke = isLight ? '#dc2626' : '#ef4444'; // Crimson Rejected Cycle
         strokeWidth = '3.2';
@@ -1977,7 +1977,7 @@ function setupCodeCopyBtn() {
       }, 1800);
     }).catch(() => {
       btn.textContent = '✓ Copied';
-      setTimeout(() => { btn.textContent = '📋 Copy'; }, 1500);
+      setTimeout(() => { btn.textContent = 'Sao chép'; }, 1500);
     });
   });
 }

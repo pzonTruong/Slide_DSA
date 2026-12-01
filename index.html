@@ -31,17 +31,13 @@
 
       <!-- Slide Indicator -->
       <div class="slide-indicator">
-        SLIDE <strong id="currentSlideNum">01</strong> / <span id="totalSlideNum">15</span>
+        SLIDE <strong id="currentSlideNum">01</strong> / <span id="totalSlideNum">14</span>
       </div>
     </div>
 
     <div class="header-actions">
-      <button class="minimal-btn theme-toggle-btn" id="themeToggleBtn" title="Chuyển sang Giao diện Tối (Phím T)">[ 🌙
-        TỐI ]</button>
-      <button class="minimal-btn" id="toggleNotesBtn" title="Ghi chú người thuyết trình (Phím S)">[ GHI CHÚ ]</button>
-      <button class="minimal-btn" id="toggleOverviewBtn" title="Tổng quan các slide (Phím O)">[ TỔNG QUAN ]</button>
+      <button class="minimal-btn theme-toggle-btn" id="themeToggleBtn" title="Chuyển sang Giao diện Tối (Phím T)">[ TỐI ]</button>
       <button class="minimal-btn" id="fullscreenBtn" title="Toàn màn hình (Phím F)">[ TOÀN MÀN HÌNH ]</button>
-      <button class="minimal-btn" id="toggleHelpBtn" title="Trợ giúp phím tắt (Phím ?)">[ TRỢ GIÚP ]</button>
     </div>
   </header>
 
@@ -63,33 +59,6 @@
           Tối ưu hóa và quy hoạch mạng lưới giao vận bưu chính bằng Cây bao trùm nhỏ nhất (Minimum Spanning Tree) qua ba
           giải thuật Kruskal, Prim và Borůvka.
         </p>
-
-        <div class="hero-team-grid">
-          <div class="team-item">
-            <div class="team-role">Thành viên 01</div>
-            <div class="team-name">Nhóm Trưởng &amp; Điều Phối</div>
-          </div>
-          <div class="team-item">
-            <div class="team-role">Thành viên 02</div>
-            <div class="team-name">Nghiên Cứu Thuật Toán</div>
-          </div>
-          <div class="team-item">
-            <div class="team-role">Thành viên 03</div>
-            <div class="team-name">Mô Hình Đồ Thị &amp; Dữ Liệu</div>
-          </div>
-          <div class="team-item">
-            <div class="team-role">Thành viên 04</div>
-            <div class="team-name">Cài Đặt Kruskal + DSU</div>
-          </div>
-          <div class="team-item">
-            <div class="team-role">Thành viên 05</div>
-            <div class="team-name">Cài Đặt Prim + Min-Heap</div>
-          </div>
-          <div class="team-item">
-            <div class="team-role">Thành viên 06</div>
-            <div class="team-name">Trực Quan Hóa &amp; Benchmark</div>
-          </div>
-        </div>
 
         <button class="btn-minimal-primary" onclick="nextSlide()">
           Bắt đầu báo cáo <span>→</span>
@@ -604,9 +573,9 @@ mst_edges = []
             vào.
           </p>
         </div>
-        <button class="jump-to-viz-btn" onclick="goToSlide(11)"
-          title="Chuyển tới Slide 11 xem biểu đồ benchmark đo tốc độ 3 thuật toán">
-          <span class="jump-icon">📊</span> Biểu đồ Tốc độ (Slide 11)
+        <button class="jump-to-viz-btn" onclick="goToSlide(10)"
+          title="Chuyển tới Slide 10 xem biểu đồ benchmark đo tốc độ 3 thuật toán">
+          Biểu đồ Tốc độ (Slide 10)
         </button>
       </div>
 
@@ -695,7 +664,7 @@ mst_edges = []
           <div class="algo-badge-row">
             <span class="algo-pill-category">08 / Trực quan hóa &amp; Mô phỏng tương tác</span>
             <div class="algo-tabs" id="algoTabs">
-              <button class="algo-tab-btn active" data-algo="kruskal">✦ Kruskal (DSU)</button>
+              <button class="algo-tab-btn active" data-algo="kruskal">Kruskal (DSU)</button>
               <button class="algo-tab-btn" data-algo="prim">Prim (Min-Heap)</button>
               <button class="algo-tab-btn" data-algo="boruvka">Borůvka (Song song)</button>
             </div>
@@ -710,12 +679,10 @@ mst_edges = []
         <div class="algo-metrics-block">
           <div class="algo-complexity-box">
             <div class="complexity-tag time" title="Độ phức tạp thời gian">
-              <span class="complexity-icon">⏱</span>
               <span class="complexity-label">THỜI GIAN</span>
               <strong class="complexity-value" id="algoTimeComp">O(E log E)</strong>
             </div>
             <div class="complexity-tag space" title="Độ phức tạp không gian bộ nhớ">
-              <span class="complexity-icon">💾</span>
               <span class="complexity-label">BỘ NHỚ</span>
               <strong class="complexity-value" id="algoSpaceComp">O(V)</strong>
             </div>
@@ -770,7 +737,7 @@ mst_edges = []
             <div class="canvas-ambient-glow"></div>
 
             <!-- Interactive Drag & Zoom Hint Pill -->
-            <div class="canvas-drag-hint">✋ Kéo thả điểm · Cuộn để Zoom</div>
+            <div class="canvas-drag-hint">Kéo thả điểm · Cuộn để Zoom</div>
 
             <!-- Floating Zoom & Pan Controls Dock -->
             <div class="canvas-zoom-dock" id="canvasZoomDock">
@@ -802,6 +769,14 @@ mst_edges = []
 
                 <!-- Glow Filters for CodePeet Neon Style -->
                 <filter id="glowCyan" x="-50%" y="-50%" width="200%" height="200%">
+                  <feGaussianBlur stdDeviation="4.5" result="blur" />
+                  <feMerge>
+                    <feMergeNode in="blur" />
+                    <feMergeNode in="SourceGraphic" />
+                  </feMerge>
+                </filter>
+                <!-- Use canvas coordinates so horizontal and vertical SVG lines keep their glow. -->
+                <filter id="glowEdge" filterUnits="userSpaceOnUse" x="0" y="0" width="840" height="460">
                   <feGaussianBlur stdDeviation="4.5" result="blur" />
                   <feMerge>
                     <feMergeNode in="blur" />
@@ -858,7 +833,6 @@ mst_edges = []
 
           <!-- Step Narration & Quick Status -->
           <div class="algo-narrative-bar">
-            <span class="narrative-step-icon">⚡</span>
             <span class="narrative-text" id="algoNarrativeText">Sẵn sàng thực thi. Bấm [Bước tiếp ⏭] hoặc [Auto Play ▶]
               để bắt đầu mô phỏng.</span>
           </div>
@@ -903,12 +877,11 @@ mst_edges = []
               </div>
               <div class="macos-tabs">
                 <div class="macos-tab active" id="macosActiveTab">
-                  <span class="tab-lang-icon">🐍</span>
                   <span class="tab-filename" id="macosFilename">kruskal_mst.py - Python</span>
                 </div>
               </div>
               <div class="macos-window-actions">
-                <button class="code-copy-btn" id="codeCopyBtn" title="Sao chép toàn bộ code thuật toán">📋 Sao chép</button>
+                <button class="code-copy-btn" id="codeCopyBtn" title="Sao chép toàn bộ code thuật toán">Sao chép</button>
                 <span class="code-badge-pill" id="activeLineIndicator">Dòng 01</span>
               </div>
             </div>
@@ -939,162 +912,10 @@ mst_edges = []
       </div>
     </section>
 
-    <!-- SLIDE 10: REAL-LIFE HANOI 22-NODE NETWORK MAP -->
+    <!-- SLIDE 10: ALGORITHM RUNTIME SPEED BENCHMARK CHART -->
     <section class="slide" id="slide-10">
       <div class="slide-header">
-        <div class="slide-category">09 / Thực nghiệm thực tế</div>
-        <h2 class="slide-title">Case Study: Mạng Lưới Bưu Chính Hà Nội</h2>
-        <p class="slide-subtitle">Bản đồ thực nghiệm 22 nút bưu chính trọng điểm và 30 tuyến đường tiềm năng tại Thủ đô.
-        </p>
-      </div>
-
-      <div class="hanoi-layout">
-        <!-- Interactive Map Panel -->
-        <div class="hanoi-map-panel">
-          <div class="hanoi-map-header">
-            <div style="display: flex; align-items: center; gap: 5px; flex-wrap: wrap;">
-              <span
-                style="font-weight: 600; color: var(--text-1); font-size: 0.72rem; letter-spacing: 0.5px; margin-right: 2px;">BẢN ĐỒ
-                HÀ NỘI</span>
-              <button class="tier-pill active" id="tierAllBtn" title="Hiển thị tất cả 22 trạm">Tất cả (22)</button>
-              <button class="tier-pill" id="tierHubBtn" title="3 Mega Hubs" style="color: #60a5fa;">Hubs (3)</button>
-              <button class="tier-pill" id="tierWarehouseBtn" title="9 Warehouses/DCs" style="color: #93c5fd;">Kho DC
-                (9)</button>
-              <button class="tier-pill" id="tierDeliveryBtn" title="10 Bưu cục phát" style="color: #cbd5e1;">Bưu cục
-                (10)</button>
-            </div>
-            <div style="display: flex; gap: 5px; align-items: center; flex-wrap: wrap;">
-              <button class="filter-pill active" id="hanoiBtnMst" title="Chỉ hiển thị 21 tuyến trục MST">[ Cây MST: 21
-                ]</button>
-              <button class="filter-pill" id="hanoiBtnAll" title="Hiển thị toàn bộ 30 tuyến ban đầu">[ Mạng Gốc: 30
-                ]</button>
-              <button class="filter-pill" id="hanoiBtnPathMode" title="Chế độ chọn 2 trạm để tìm đường trên cây MST">[
-                🔍 Tìm đường ]</button>
-              <button class="minimal-btn" id="hanoiToggleWeightsBtn" style="padding: 2px 7px; font-size: 0.68rem;"
-                title="Bật/Tắt hiển thị số km trên toàn bộ cạnh">[ km: Tự động ]</button>
-              <button class="minimal-btn" id="hanoiLayoutToggleBtn" style="padding: 2px 7px; font-size: 0.68rem;"
-                title="Chuyển đổi giữa Bố cục Giãn đều trực quan và Tọa độ GPS chuẩn">[ ✦ Giãn đều ]</button>
-              <button class="minimal-btn" id="hanoiResetLayoutBtn" style="padding: 2px 7px; font-size: 0.68rem;"
-                title="Khôi phục vị trí đỉnh mặc định">[ ↺ Đặt lại ]</button>
-            </div>
-          </div>
-          <svg class="hanoi-svg" id="hanoiSvg" viewBox="0 0 520 340"></svg>
-          <div class="canvas-footer" style="display: flex; align-items: center; justify-content: space-between;">
-            <span id="hanoiStatus">Đang hiển thị 21 tuyến trục MST (138.2 km). Rê chuột hoặc click trạm để tương
-              tác.</span>
-            <span class="tag-clean" style="font-size: 0.62rem; color: var(--text-3); white-space: nowrap;">✋ Kéo thả
-              đỉnh · Click trạm soi chi tiết / tìm đường</span>
-          </div>
-        </div>
-
-        <!-- Right Side: Interactive Tabs for Quantitative Results, Inspector/Pathfinder, and Kruskal Simulator -->
-        <div class="hanoi-tabs-card">
-          <div class="hanoi-tab-bar">
-            <button class="hanoi-tab-btn active" id="tabBtnHanoiResults" data-tab="tabHanoiResults">📊 Định
-              Lượng</button>
-            <button class="hanoi-tab-btn" id="tabBtnHanoiInspector" data-tab="tabHanoiInspector">🔍 Chi Tiết & Lộ
-              Trình</button>
-            <button class="hanoi-tab-btn" id="tabBtnHanoiSim" data-tab="tabHanoiSim">▷ Chạy Kruskal (22 nút)</button>
-          </div>
-
-          <!-- TAB 1: QUANTITATIVE RESULTS -->
-          <div class="hanoi-tab-pane active" id="tabHanoiResults">
-            <div style="display: flex; flex-direction: column; justify-content: space-between; height: 100%;">
-              <div>
-                <div class="card-num">01 / KẾT QUẢ TỐI ƯU HÓA ĐỊNH LƯỢNG</div>
-                <h3 class="card-title">Kết Quả Tối Ưu Hóa Định Lượng</h3>
-
-                <div class="metric-row" style="margin-top: 10px;">
-                  <div class="metric-card">
-                    <div class="metric-label">Ban đầu</div>
-                    <div class="metric-num">30</div>
-                    <div style="font-size: 0.75rem; color: var(--text-3);">Chi phí: 236.4 km</div>
-                  </div>
-                  <div class="metric-card">
-                    <div class="metric-label">Sau MST</div>
-                    <div class="metric-num">21</div>
-                    <div style="font-size: 0.75rem; color: var(--text-3);">Chi phí: 138.2 km</div>
-                  </div>
-                  <div class="metric-card">
-                    <div class="metric-label">Tiết kiệm</div>
-                    <div class="metric-num savings">−41.5%</div>
-                    <div style="font-size: 0.75rem; color: var(--text-3);">Loại 9 tuyến thừa (−98.2 km)</div>
-                  </div>
-                </div>
-
-                <div style="margin-top: 14px;">
-                  <div class="card-num">02 / 3 PHÂN TẦNG ĐIỂM NÚT (22 TRẠM)</div>
-                  <div style="font-size: 0.8rem; color: var(--text-2); line-height: 1.55;">
-                    <div><span style="color: #3b82f6;">●</span> <strong>Mega Hubs (3 trạm):</strong> Long Biên SOC, Bắc
-                      Từ Liêm, Quang Minh.</div>
-                    <div><span style="color: #60a5fa;">●</span> <strong>Warehouses (9 trạm):</strong> Cầu Giấy, Đống Đa,
-                      Hà Đông, Hoàng Mai, Thanh Trì, Gia Lâm, Nam Từ Liêm, Tây Hồ, Đông Anh.</div>
-                    <div><span style="color: #94a3b8;">●</span> <strong>Delivery Points (10 trạm):</strong> Hoàn Kiếm,
-                      Ba Đình, Hai Bà Trưng, Thanh Xuân, Sóc Sơn, Hoài Đức, Đan Phượng, Chương Mỹ, Thường Tín, Hòa Lạc.
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <div
-                style="margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--border); font-size: 0.82rem; color: var(--text-2);">
-                Giảm thiểu <strong>41.5%</strong> chi phí đầu tư hạ tầng (tiết kiệm 98.2 km đường trục) mà vẫn bảo đảm
-                100% tính liên thông giữa toàn bộ 22 trạm bưu cục.
-              </div>
-            </div>
-          </div>
-
-          <!-- TAB 2: NODE & PATH INSPECTOR -->
-          <div class="hanoi-tab-pane" id="tabHanoiInspector">
-            <div id="inspectorContent" style="display: flex; flex-direction: column; flex: 1; height: 100%;">
-              <!-- Rendered dynamically by JS -->
-            </div>
-          </div>
-
-          <!-- TAB 3: KRUSKAL SIMULATION -->
-          <div class="hanoi-tab-pane" id="tabHanoiSim">
-            <div class="kruskal-sim-box">
-              <div>
-                <div class="card-num">03 / TÁI HIỆN TỪNG BƯỚC THUẬT TOÁN</div>
-                <h3 class="card-title">Tái Hiện Kruskal Trên Mạng Hà Nội</h3>
-              </div>
-
-              <div class="sim-btn-group">
-                <button class="sim-btn primary" id="hanoiSimStepBtn">Bước tiếp ➔</button>
-                <button class="sim-btn" id="hanoiSimAutoBtn">▷ Tự động</button>
-                <button class="sim-btn" id="hanoiSimResetBtn">↺ Đặt lại</button>
-              </div>
-
-              <div class="kruskal-sim-stats">
-                <div class="sim-stat-box">
-                  <div class="sim-stat-val" id="hanoiSimMstCount">0 / 21</div>
-                  <div class="sim-stat-lbl">Cạnh MST</div>
-                </div>
-                <div class="sim-stat-box">
-                  <div class="sim-stat-val" id="hanoiSimRejectCount">0 / 9</div>
-                  <div class="sim-stat-lbl">Chu Trình Loại</div>
-                </div>
-                <div class="sim-stat-box">
-                  <div class="sim-stat-val" id="hanoiSimTotalWeight">0.0 km</div>
-                  <div class="sim-stat-lbl">Tổng Chi Phí</div>
-                </div>
-              </div>
-
-              <div class="sim-log-header">NHẬT KÝ THỰC THI DSU (EXECUTION LOG)</div>
-              <div class="kruskal-log-box" id="hanoiKruskalLog">
-                <div class="log-item info">> Sẵn sàng chạy Kruskal. Bấm "Bước tiếp" hoặc "Tự động" để duyệt 30 cạnh.
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- SLIDE 11: ALGORITHM RUNTIME SPEED BENCHMARK CHART -->
-    <section class="slide" id="slide-11">
-      <div class="slide-header">
-        <div class="slide-category">10 / Thực nghiệm Benchmark</div>
+        <div class="slide-category">09 / Thực nghiệm Benchmark</div>
         <h2 class="slide-title">Biểu Đồ So Sánh Tốc Độ Chạy: Kruskal vs Prim vs Borůvka</h2>
         <p class="slide-subtitle">Đo hiệu năng thực thi theo quy mô số đỉnh (<span class="math"><i>V</i></span>) và mật
           độ cạnh (<span class="math"><i>E</i></span>) — hỗ trợ chạy đo Live trực tiếp trên trình duyệt.</p>
@@ -1103,13 +924,13 @@ mst_edges = []
       <!-- Toolbar: Density Mode Switcher & Live Run -->
       <div class="bench-toolbar">
         <div class="bench-scenario-tabs">
-          <button class="bench-tab-btn active" id="benchModeSparse">✦ Đồ Thị Thưa (E ≈ 2.5·V)</button>
+          <button class="bench-tab-btn active" id="benchModeSparse">Đồ Thị Thưa (E ≈ 2.5·V)</button>
           <button class="bench-tab-btn" id="benchModeDense">Đồ Thị Dày (E ≈ 0.25·V²)</button>
         </div>
         <div class="bench-run-actions">
           <span class="bench-status-pill" id="benchStatusBadge">✓ Dữ liệu Benchmark chuẩn sẵn sàng</span>
           <button class="bench-live-btn" id="benchLiveRunBtn"
-            title="Thực thi cả 3 thuật toán trên đồ thị ngẫu nhiên ngay bây giờ">⚡ Chạy Đo Thực Tế (Live)</button>
+            title="Thực thi cả 3 thuật toán trên đồ thị ngẫu nhiên ngay bây giờ">Chạy Đo Thực Tế (Live)</button>
         </div>
       </div>
 
@@ -1181,10 +1002,10 @@ mst_edges = []
       </div>
     </section>
 
-    <!-- SLIDE 12: LEETCODE 1584 — INTERACTIVE VISUALIZER & 4 COMPLETE SOLUTIONS -->
-    <section class="slide" id="slide-12">
+    <!-- SLIDE 11: LEETCODE 1584 — INTERACTIVE VISUALIZER & 4 COMPLETE SOLUTIONS -->
+    <section class="slide" id="slide-11">
       <div class="slide-header">
-        <div class="slide-category">11 / Ứng dụng LeetCode 1584</div>
+        <div class="slide-category">10 / Ứng dụng LeetCode 1584</div>
         <h2 class="slide-title">LeetCode 1584: Min Cost to Connect All Points</h2>
         <p class="slide-subtitle">Bài toán đồ thị đầy đủ (<span class="math"><i>E</i> ≈ <i>N</i><sup>2</sup>/2</span>, khoảng cách Manhattan <span class="math">|<i>x<sub>i</sub></i>−<i>x<sub>j</sub></i>|+|<i>y<sub>i</sub></i>−<i>y<sub>j</sub></i>|</span>) — Mô phỏng trực quan từng dòng lệnh cho cả 4 giải thuật.</p>
       </div>
@@ -1222,7 +1043,6 @@ mst_edges = []
 
           <!-- Fixed-height Step Narrative -->
           <div class="lc-viz-narrative">
-            <span class="narrative-step-icon">⚡</span>
             <span id="lcNarrativeText">Sẵn sàng mô phỏng. Chọn thuật toán bên phải và bấm [Bước tiếp ⏭] hoặc [▶ Tự động].</span>
           </div>
 
@@ -1245,7 +1065,7 @@ mst_edges = []
             <div style="display: flex; align-items: center; gap: 6px;">
               <span class="lc-tag-best" id="lcActiveBadge">★ O(N²) · O(N)</span>
               <span class="code-badge-pill" id="lcLineBadge">Dòng 01</span>
-              <button class="code-copy-inline-btn" id="lcCopyBtn" title="Sao chép mã nguồn đang xem">📋 Sao chép</button>
+              <button class="code-copy-inline-btn" id="lcCopyBtn" title="Sao chép mã nguồn đang xem">Sao chép</button>
             </div>
           </div>
 
@@ -1269,10 +1089,10 @@ mst_edges = []
       </div>
     </section>
 
-    <!-- SLIDE 13: LEETCODE 1584 COMPARISON TABLE -->
-    <section class="slide" id="slide-13">
+    <!-- SLIDE 12: LEETCODE 1584 COMPARISON TABLE -->
+    <section class="slide" id="slide-12">
       <div class="slide-header">
-        <div class="slide-category">12 / Bảng so sánh LeetCode 1584</div>
+        <div class="slide-category">11 / Bảng so sánh LeetCode 1584</div>
         <h2 class="slide-title">Đối Chiếu 4 Thuật Toán Trên Đồ Thị Tổng Quát &amp; LeetCode 1584</h2>
         <p class="slide-subtitle">Phân tích độ phức tạp lý thuyết, bộ nhớ và nút thắt hiệu năng thực tế khi <span class="math"><i>E</i> ≈ <i>N</i><sup>2</sup></span>.</p>
       </div>
@@ -1341,15 +1161,15 @@ mst_edges = []
           <strong>Kết luận thực chiến (LeetCode 1584):</strong> Với <span class="math"><i>N</i> ≤ 1000</span>, <strong>Prim (Array / No Heap)</strong> chỉ cần <span class="math">~10<sup>6</sup></span> phép toán và bộ nhớ <span class="math"><i>O</i>(<i>N</i>)</span> — nhanh và gọn hơn hẳn Kruskal và Heap.
         </div>
         <div class="lc-callout-box" style="margin-top: 0;">
-          <strong>Đối chiếu Case Study Hà Nội (Slide 10–11):</strong> Mạng bưu chính Hà Nội là <em>đồ thị thưa</em> (<span class="math"><i>E</i> = 30 ≈ 1.36<i>V</i></span>) ⇒ <strong>Kruskal</strong> tối ưu; còn LeetCode 1584 là <em>đồ thị đầy đủ</em> (<span class="math"><i>E</i> ≈ <i>N</i><sup>2</sup>/2</span>) ⇒ <strong>Prim (Array)</strong> áp đảo!
+          <strong>Đối chiếu với Benchmark (Slide 10):</strong> Với <em>đồ thị thưa</em> (<span class="math"><i>E</i> ≈ 2.5<i>V</i></span>), <strong>Kruskal</strong> nhanh nhất trong thực nghiệm; còn LeetCode 1584 là <em>đồ thị đầy đủ</em> (<span class="math"><i>E</i> ≈ <i>N</i><sup>2</sup>/2</span>) ⇒ <strong>Prim (Array)</strong> áp đảo!
         </div>
       </div>
     </section>
 
-    <!-- SLIDE 14: TRADE-OFFS & FUTURE WORK -->
-    <section class="slide" id="slide-14">
+    <!-- SLIDE 13: TRADE-OFFS & FUTURE WORK -->
+    <section class="slide" id="slide-13">
       <div class="slide-header">
-        <div class="slide-category">13 / Phản biện & Mở rộng</div>
+        <div class="slide-category">12 / Phản biện & Mở rộng</div>
         <h2 class="slide-title">Đánh Đổi Thực Tế & Kiến Trúc Bền Vững</h2>
         <p class="slide-subtitle">Tư duy phản biện kỹ thuật: Giới hạn của mô hình cây và giải pháp trong thực tế doanh
           nghiệp.</p>
@@ -1401,75 +1221,31 @@ mst_edges = []
       </div>
     </section>
 
-    <!-- SLIDE 15: CONCLUSION & MOCK DEFENSE Q&A -->
-    <section class="slide" id="slide-15">
-      <div class="slide-header">
-        <div class="slide-category">14 / Tổng kết & Vấn đáp</div>
-        <h2 class="slide-title">Tổng Kết Đề Tài & Bộ Câu Hỏi Phản Biện</h2>
-        <p class="slide-subtitle">Sẵn sàng bảo vệ đề tài trước Giảng viên và Hội đồng phản biện môn học.</p>
-      </div>
-
-      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
-        <span style="font-family: var(--font-mono); font-size: 0.75rem; color: var(--text-3);">4 CÂU HỎI PHẢN BIỆN TRỌNG
-          TÂM</span>
-        <button class="minimal-btn" id="toggleAllQaBtn" style="padding: 2px 10px; font-size: 0.72rem;">[ Mở tất cả câu
-          hỏi ]</button>
-      </div>
-
-      <div class="qa-grid">
-        <div class="qa-card">
-          <div class="qa-question">
-            <span>Q1: Tại sao chọn bài toán MST thay vì Dijkstra hay TSP?</span>
-            <span class="qa-toggle">+</span>
-          </div>
-          <div class="qa-answer">
-            <strong>Đáp:</strong> MST giải quyết bài toán quy hoạch <em>hạ tầng cố định</em> (tổng chi phí kết nối toàn
-            bộ hệ thống nhỏ nhất). Dijkstra chỉ tìm đường đi ngắn nhất giữa 2 điểm cụ thể. TSP là tìm chu trình cho 1 xe
-            đi qua hết các điểm (NP-hard). MST là bước nền tảng để thiết kế mạng lưới trước khi định tuyến bưu phẩm.
-          </div>
+    <!-- SLIDE 14: CONCLUSION -->
+    <section class="slide" id="slide-14">
+      <div class="conclusion-content">
+        <div class="slide-header">
+          <div class="slide-category">13 / Tổng kết</div>
+          <h2 class="slide-title">Tổng Kết Đề Tài</h2>
+          <p class="slide-subtitle">Cây bao trùm nhỏ nhất kết nối toàn bộ các trạm với tổng trọng số tuyến nhỏ nhất.</p>
         </div>
 
-        <div class="qa-card">
-          <div class="qa-question">
-            <span>Q2: Thuật toán có chạy đúng khi có trọng số âm không?</span>
-            <span class="qa-toggle">+</span>
-          </div>
-          <div class="qa-answer">
-            <strong>Đáp:</strong> <em>Hoàn toàn đúng!</em> Cả Kruskal, Prim và Borůvka đều đúng khi có trọng số âm vì
-            tính chất lát cắt (Cut Property) chỉ so sánh thứ tự hơn kém giữa các trọng số, không phụ thuộc vào dấu.
-            Ngược lại, Dijkstra sẽ bị sai trên cạnh âm do tính chất tích lũy khoảng cách.
-          </div>
+        <div class="grid-3 conclusion-grid">
+          <article class="card">
+            <h3 class="card-title">Kết quả mô phỏng</h3>
+            <p class="card-desc">Kruskal, Prim và Borůvka đều kết nối 6 trạm bằng 5 tuyến với tổng chiều dài <strong>32,6 km</strong>.</p>
+          </article>
+          <article class="card">
+            <h3 class="card-title">Lựa chọn thuật toán</h3>
+            <p class="card-desc">Trong benchmark, Kruskal nhanh nhất trên đồ thị thưa. Với đồ thị đầy đủ của LeetCode 1584, Prim dùng mảng có độ phức tạp thời gian <strong>O(N²)</strong>.</p>
+          </article>
+          <article class="card">
+            <h3 class="card-title">Ứng dụng thực tế</h3>
+            <p class="card-desc">Dùng MST làm mạng trục giữa các kho và bổ sung tuyến dự phòng ở những điểm dễ gián đoạn.</p>
+          </article>
         </div>
 
-        <div class="qa-card">
-          <div class="qa-question">
-            <span>Q3: Nếu đồ thị đầu vào bị phân mảnh thì xử lý ra sao?</span>
-            <span class="qa-toggle">+</span>
-          </div>
-          <div class="qa-answer">
-            <strong>Đáp:</strong> Kruskal và Borůvka tự động trả về một <em>Rừng cây bao trùm nhỏ nhất (MST Forest)</em>
-            gồm đúng <span class="math"><i>V</i> − <i>C</i></span> cạnh (với <span class="math"><i>C</i></span> là số
-            thành phần liên thông). Với Prim, nhóm đã bọc thêm vòng lặp duyệt đỉnh để quét qua các thành phần còn lại.
-          </div>
-        </div>
-
-        <div class="qa-card">
-          <div class="qa-question">
-            <span>Q4: Hàm Ackermann nghịch đảo trong DSU có ý nghĩa gì?</span>
-            <span class="qa-toggle">+</span>
-          </div>
-          <div class="qa-answer">
-            <strong>Đáp:</strong> <span class="math">α(<i>n</i>)</span> là hàm cực chậm. Với mọi số lượng đỉnh trong vũ
-            trụ thực tế (<span class="math"><i>V</i> &lt; 10<sup>80</sup></span>), ta luôn có <span
-              class="math">α(<i>V</i>) ≤ 4</span>. Nhờ kết hợp đồng thời Path Compression và Union by Rank, mỗi thao tác
-            của DSU đạt thời gian xấp xỉ hằng số <span class="math"><i>O</i>(1)</span>.
-          </div>
-        </div>
-      </div>
-
-      <div
-        style="margin-top: 20px; text-align: center; color: var(--text-3); font-size: 0.85rem; font-family: var(--font-mono);">
-        XIN CHÂN THÀNH CẢM ƠN QUÝ THẦY CÔ &amp; CÁC BẠN / SẴN SÀNG PHẢN BIỆN Q&amp;A
+        <p class="conclusion-thanks">Xin chân thành cảm ơn quý thầy cô và các bạn đã lắng nghe.</p>
       </div>
     </section>
 
@@ -1487,72 +1263,6 @@ mst_edges = []
     <button class="nav-arrow-btn" id="prevBtn" title="Slide trước (Phím Mũi tên Trái / PageUp)">←</button>
     <button class="nav-arrow-btn" id="nextBtn" title="Slide sau (Phím Mũi tên Phải / Space)">→</button>
   </aside>
-
-  <!-- Speaker Notes Modal / Drawer -->
-  <div class="speaker-notes-modal" id="notesModal">
-    <div class="notes-header">
-      <span>GHI CHÚ THUYẾT TRÌNH (SPEAKER NOTES)</span>
-      <button class="close-modal-btn" id="closeNotesBtn">✕</button>
-    </div>
-    <div class="notes-body" id="notesBody"></div>
-  </div>
-
-  <!-- Slide Overview Grid Modal -->
-  <div class="overview-modal" id="overviewModal">
-    <div class="overview-header">
-      <h2>Tổng Quan Các Slide</h2>
-      <button class="close-modal-btn" id="closeOverviewBtn">✕</button>
-    </div>
-    <div class="overview-grid" id="overviewGrid"></div>
-  </div>
-
-  <!-- Shortcuts Help Modal -->
-  <div class="shortcuts-modal" id="shortcutsModal">
-    <div class="shortcuts-card">
-      <div class="shortcuts-header">
-        <div style="font-weight: 600; font-size: 0.95rem; color: var(--text-1);">DANH SÁCH PHÍM TẮT (KEYBOARD SHORTCUTS)</div>
-        <button class="close-modal-btn" id="closeHelpBtn">✕</button>
-      </div>
-      <div class="shortcuts-list">
-        <div class="shortcut-row">
-          <span>Slide kế tiếp</span>
-          <span class="shortcut-key">➔ / Space / PageDown</span>
-        </div>
-        <div class="shortcut-row">
-          <span>Slide trước đó</span>
-          <span class="shortcut-key">⬅ / PageUp</span>
-        </div>
-        <div class="shortcut-row">
-          <span>Ghi chú người thuyết trình (Speaker Notes)</span>
-          <span class="shortcut-key">S</span>
-        </div>
-        <div class="shortcut-row">
-          <span>Tổng quan tất cả các Slide (Overview Grid)</span>
-          <span class="shortcut-key">O</span>
-        </div>
-        <div class="shortcut-row">
-          <span>Bật / Tắt Toàn màn hình (Fullscreen)</span>
-          <span class="shortcut-key">F</span>
-        </div>
-        <div class="shortcut-row">
-          <span>Chuyển đổi giao diện Sáng / Tối (Light / Dark)</span>
-          <span class="shortcut-key">T</span>
-        </div>
-        <div class="shortcut-row">
-          <span>Trợ giúp phím tắt</span>
-          <span class="shortcut-key">?</span>
-        </div>
-        <div class="shortcut-row">
-          <span>Tương tác Visualizer (Slide 09)</span>
-          <span class="shortcut-key">[ (Lùi) / ] (Tiến) / Space (Play) / + - (Zoom)</span>
-        </div>
-        <div class="shortcut-row">
-          <span>Tương tác Bản đồ Hà Nội (Slide 10)</span>
-          <span class="shortcut-key">Chuột (Kéo thả đỉnh / Click trạm)</span>
-        </div>
-      </div>
-    </div>
-  </div>
 
   <script src="visualizer.js"></script>
   <script src="script.js"></script>
