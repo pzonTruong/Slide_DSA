@@ -663,17 +663,14 @@ mst_edges = []
         <div class="algo-title-block">
           <div class="algo-badge-row">
             <span class="algo-pill-category">08 / Trực quan hóa &amp; Mô phỏng tương tác</span>
-            <div class="algo-tabs" id="algoTabs">
-              <button class="algo-tab-btn active" data-algo="kruskal">Kruskal (DSU)</button>
-              <button class="algo-tab-btn" data-algo="prim">Prim (Min-Heap)</button>
-              <button class="algo-tab-btn" data-algo="boruvka">Borůvka (Song song)</button>
+            <div class="algo-tabs" id="algoTabs" role="group" aria-label="Chọn thuật toán MST">
+              <button class="algo-tab-btn active" data-algo="kruskal" aria-pressed="true">Kruskal (DSU)</button>
+              <button class="algo-tab-btn" data-algo="prim" aria-pressed="false">Prim (Min-Heap)</button>
+              <button class="algo-tab-btn" data-algo="boruvka" aria-pressed="false">Borůvka (Song song)</button>
             </div>
           </div>
           <h2 class="algo-main-title slide-title" id="algoMainTitle">Thuật toán Kruskal (MST + DSU)</h2>
-          <p class="algo-main-desc" id="algoMainDesc">
-            Xây dựng Cây bao trùm nhỏ nhất bằng cách quét toàn bộ cạnh tăng dần, kết hợp Disjoint Set Union (DSU) nén
-            đường đi để loại bỏ chu trình.
-          </p>
+          <p class="algo-main-desc" id="algoMainDesc">Xét cạnh theo trọng số tăng dần và dùng DSU để tránh chu trình.</p>
         </div>
 
         <div class="algo-metrics-block">
@@ -688,16 +685,17 @@ mst_edges = []
             </div>
           </div>
           <div class="algo-view-actions">
+            <button class="algo-action-btn" type="button" data-code-toggle aria-controls="mstCodePanel" aria-expanded="true">Ẩn mã</button>
             <button class="algo-action-btn active" id="btnToggleIsoView"
               title="Chuyển đổi góc nhìn 2.5D Isometric / 2D Phẳng">
-              <span class="btn-icon">❖</span> <span id="isoBtnText">2.5D Isometric</span>
+              <span class="btn-icon">❖</span> <span id="isoBtnText">Góc nhìn 2.5D</span>
             </button>
             <button class="algo-action-btn" id="btnToggleLayout"
               title="Chuyển đổi giữa Bố cục Song song (Split) và Dọc (Stacked kiểu Reels)">
-              <span class="btn-icon">◫</span> <span id="layoutBtnText">Chia đôi (Split)</span>
+              <span class="btn-icon">◫</span> <span id="layoutBtnText">Chia đôi</span>
             </button>
             <button class="algo-action-btn" id="btnTheaterMode" title="Mở rộng toàn màn hình (Theater Mode)">
-              <span class="btn-icon">⛶</span> <span>Toàn cảnh (Theater)</span>
+              <span class="btn-icon">⛶</span> <span>Toàn cảnh</span>
             </button>
           </div>
         </div>
@@ -709,48 +707,53 @@ mst_edges = []
         <!-- Left Column: Visual Canvas + State Bar + Controls -->
         <div class="algo-canvas-column">
 
-          <!-- State Bar: Variables & Array/Stack Badges -->
-          <div class="algo-state-bar">
-            <div class="state-vars-group">
-              <div class="state-var-pill accent" id="stateVarP" title="Cạnh hoặc đỉnh đang xét">
-                <span class="var-name">edge</span> = <strong class="var-val" id="varPVal">Chờ duyệt</strong>
-              </div>
-              <div class="state-var-pill" id="stateVarTurn" title="Thao tác kiểm tra chu trình / lát cắt">
-                <span class="var-name">dsu_check</span> = <strong class="var-val" id="varTurnVal">Khởi tạo</strong>
-              </div>
-              <div class="state-var-pill subtle" id="stateVarCross" title="Trọng số cạnh / Chi phí">
-                <span class="var-name">weight</span> = <strong class="var-val" id="varCrossVal">0.0 km</strong>
-              </div>
+          <!-- Execution Controls Bar: Step, Play, Reset, Speed Slider -->
+          <div class="algo-controls-dock">
+            <div class="controls-playback-group">
+              <button class="ctrl-btn" id="ctrlPrevStepBtn" title="Lùi 1 bước (Phím [)">⏮ Lùi bước</button>
+              <button class="ctrl-btn primary" id="ctrlAutoPlayBtn" title="Tự động chạy / Tạm dừng (Phím Space)">▶ Tự động</button>
+              <button class="ctrl-btn" id="ctrlNextStepBtn" title="Tiến 1 bước (Phím ])">Bước tiếp ⏭</button>
+              <button class="ctrl-btn subtle" id="ctrlResetBtn" title="Đặt lại từ đầu (Phím R)">↺ Đặt lại</button>
+              <button class="ctrl-btn subtle" id="ctrlRandomBtn" title="Khởi tạo lại mô phỏng">↺ Chạy lại</button>
             </div>
 
-            <!-- Hull Stack / Array Badges Trail -->
-            <div class="state-stack-group">
-              <span class="stack-label" id="stackLabel">TẬP CẠNH MST:</span>
-              <div class="stack-badge-trail" id="stackBadgeTrail">
-                <span class="stack-empty-hint">Chưa nạp cạnh</span>
+            <!-- Scrubber & Speed Slider -->
+            <div class="controls-scrubber-group">
+              <div class="step-progress-wrapper">
+                <span class="step-badge" id="stepCounterBadge">Bước 00 / 00</span>
+                <input type="range" class="step-scrubber-slider" id="stepScrubber" min="0" max="0" value="0"
+                  aria-label="Chọn bước mô phỏng" title="Kéo thanh trượt để nhảy tới bước bất kỳ">
+              </div>
+
+              <div class="speed-slider-wrapper">
+                <span class="speed-label" id="speedLabel">1.4x (700ms)</span>
+                <input type="range" class="speed-range-slider" id="speedSlider" min="200" max="1800" step="100"
+                  value="700" aria-label="Tốc độ mô phỏng" title="Điều chỉnh tốc độ thực thi">
               </div>
             </div>
           </div>
+
+          <!-- Step Narration & Quick Status -->
+          <div class="algo-narrative-bar step-narrative" id="algoNarrativeText" role="region" aria-label="Giải thích bước mô phỏng" tabindex="0">Chọn thuật toán rồi bấm Bước tiếp hoặc Tự động để bắt đầu.</div>
 
           <!-- Central Visual Canvas: Isometric 2.5D Dark Grid Platform -->
           <div class="algo-canvas-wrapper" id="algoCanvasWrapper">
             <div class="canvas-ambient-glow"></div>
 
-            <!-- Interactive Drag & Zoom Hint Pill -->
-            <div class="canvas-drag-hint">Kéo thả điểm · Cuộn để Zoom</div>
-
-            <!-- Floating Zoom & Pan Controls Dock -->
-            <div class="canvas-zoom-dock" id="canvasZoomDock">
-              <button class="zoom-btn" id="btnZoomIn" title="Phóng to (Phím + / Lăn chuột lên)">+</button>
-              <button class="zoom-btn zoom-level-badge" id="btnZoomReset"
-                title="Đặt lại thu phóng 100% (Nháy đúp vào nền)">100%</button>
-              <button class="zoom-btn" id="btnZoomOut" title="Thu nhỏ (Phím - / Lăn chuột xuống)">−</button>
-              <button class="zoom-btn" id="btnZoomFit" title="Vừa khung nhìn (Fit View)">⛶</button>
-              <button class="zoom-btn" id="btnResetNodes"
-                title="Khôi phục vị trí mặc định các điểm trên lưới">⌖</button>
+            <div class="canvas-toolbar">
+              <div class="canvas-drag-hint">Kéo thả điểm · Cuộn để phóng to</div>
+              <div class="canvas-zoom-dock" id="canvasZoomDock">
+                <button class="zoom-btn" id="btnZoomIn" title="Phóng to (Phím + / Lăn chuột lên)">+</button>
+                <button class="zoom-btn zoom-level-badge" id="btnZoomReset"
+                  title="Đặt lại thu phóng 100% (Nháy đúp vào nền)">100%</button>
+                <button class="zoom-btn" id="btnZoomOut" title="Thu nhỏ (Phím - / Lăn chuột xuống)">−</button>
+                <button class="zoom-btn" id="btnZoomFit" title="Vừa khung nhìn (Fit View)">⛶</button>
+                <button class="zoom-btn" id="btnResetNodes"
+                  title="Khôi phục vị trí mặc định các điểm trên lưới">⌖</button>
+              </div>
             </div>
 
-            <svg class="algo-isometric-svg" id="algoIsoSvg" viewBox="0 0 840 460" preserveAspectRatio="xMidYMid meet">
+            <svg class="algo-isometric-svg" id="algoIsoSvg" role="img" aria-label="Sơ đồ mạng giao vận" viewBox="60 30 720 410" preserveAspectRatio="xMidYMid meet">
               <defs>
                 <!-- 2.5D Lighting & Shadow Defs -->
                 <radialGradient id="platformSpotlight" cx="50%" cy="40%" r="65%">
@@ -831,42 +834,35 @@ mst_edges = []
             </div>
           </div>
 
-          <!-- Step Narration & Quick Status -->
-          <div class="algo-narrative-bar">
-            <span class="narrative-text" id="algoNarrativeText">Sẵn sàng thực thi. Bấm [Bước tiếp ⏭] hoặc [Auto Play ▶]
-              để bắt đầu mô phỏng.</span>
-          </div>
-
-          <!-- Execution Controls Bar: Step, Play, Reset, Speed Slider -->
-          <div class="algo-controls-dock">
-            <div class="controls-playback-group">
-              <button class="ctrl-btn" id="ctrlPrevStepBtn" title="Lùi 1 bước (Phím [)">⏮ Lùi bước</button>
-              <button class="ctrl-btn primary" id="ctrlAutoPlayBtn" title="Tự động chạy / Tạm dừng (Phím Space)">▶ Tự động
-                (Play)</button>
-              <button class="ctrl-btn" id="ctrlNextStepBtn" title="Tiến 1 bước (Phím ])">Bước tiếp ⏭</button>
-              <button class="ctrl-btn subtle" id="ctrlResetBtn" title="Đặt lại từ đầu (Phím R)">↺ Đặt lại</button>
-              <button class="ctrl-btn subtle" id="ctrlRandomBtn" title="Khởi tạo lại mô phỏng">↺ Chạy lại</button>
-            </div>
-
-            <!-- Scrubber & Speed Slider -->
-            <div class="controls-scrubber-group">
-              <div class="step-progress-wrapper">
-                <span class="step-badge" id="stepCounterBadge">Bước 00 / 00</span>
-                <input type="range" class="step-scrubber-slider" id="stepScrubber" min="0" max="0" value="0"
-                  title="Kéo thanh trượt để nhảy tới bước bất kỳ">
+          <details class="algo-state-details">
+            <summary>Biến và cạnh đã chọn</summary>
+            <div class="algo-state-bar">
+              <div class="state-vars-group">
+                <div class="state-var-pill accent" id="stateVarP" title="Cạnh hoặc đỉnh đang xét">
+                  <span class="var-name">edge</span> = <strong class="var-val" id="varPVal">Chờ duyệt</strong>
+                </div>
+                <div class="state-var-pill" id="stateVarTurn" title="Thao tác kiểm tra chu trình / lát cắt">
+                  <span class="var-name">dsu_check</span> = <strong class="var-val" id="varTurnVal">Khởi tạo</strong>
+                </div>
+                <div class="state-var-pill subtle" id="stateVarCross" title="Trọng số cạnh / Chi phí">
+                  <span class="var-name">weight</span> = <strong class="var-val" id="varCrossVal">0.0 km</strong>
+                </div>
               </div>
 
-              <div class="speed-slider-wrapper">
-                <span class="speed-label" id="speedLabel">1.4x (700ms)</span>
-                <input type="range" class="speed-range-slider" id="speedSlider" min="200" max="1800" step="100"
-                  value="700" title="Điều chỉnh tốc độ thực thi">
+              <!-- Hull Stack / Array Badges Trail -->
+              <div class="state-stack-group">
+                <span class="stack-label" id="stackLabel">TẬP CẠNH MST:</span>
+                <div class="stack-badge-trail" id="stackBadgeTrail">
+                  <span class="stack-empty-hint">Chưa nạp cạnh</span>
+                </div>
               </div>
             </div>
-          </div>
+          </details>
+
         </div>
 
         <!-- Right Column: macOS Code Panel with Active Line Glowing Track -->
-        <div class="algo-code-column">
+        <div class="algo-code-column" id="mstCodePanel">
           <div class="macos-code-window">
             <!-- macOS Window Header -->
             <div class="macos-window-header">
@@ -1007,17 +1003,32 @@ mst_edges = []
       <div class="slide-header">
         <div class="slide-category">10 / Ứng dụng LeetCode 1584</div>
         <h2 class="slide-title">LeetCode 1584: Min Cost to Connect All Points</h2>
-        <p class="slide-subtitle">Bài toán đồ thị đầy đủ (<span class="math"><i>E</i> ≈ <i>N</i><sup>2</sup>/2</span>, khoảng cách Manhattan <span class="math">|<i>x<sub>i</sub></i>−<i>x<sub>j</sub></i>|+|<i>y<sub>i</sub></i>−<i>y<sub>j</sub></i>|</span>) — Mô phỏng trực quan từng dòng lệnh cho cả 4 giải thuật.</p>
+        <p class="slide-subtitle">Nối 5 điểm mẫu sao cho tổng khoảng cách Manhattan nhỏ nhất.</p>
       </div>
 
-      <div class="grid-2">
-        <!-- Left: Interactive LeetCode 1584 Canvas + State Bar + Controls -->
-        <div class="card" style="display: flex; flex-direction: column; justify-content: space-between; gap: 8px;">
-          <div style="display: flex; justify-content: space-between; align-items: center;">
-            <div class="card-num" style="margin-bottom: 0;">01 / MÔ PHỎNG TỪNG BƯỚC (5 ĐIỂM MẪU → MST = 20)</div>
-            <span class="tag-clean" style="font-size: 0.68rem;">[[0,0],[2,2],[3,10],[5,2],[7,0]]</span>
-          </div>
+      <div class="lc-toolbar">
+        <div class="code-tab-bar" id="lcCodeTabs" role="group" aria-label="Chọn thuật toán LeetCode">
+          <button class="code-tab-btn active" data-lc-algo="prim_no_heap" aria-pressed="true">Prim Array</button>
+          <button class="code-tab-btn" data-lc-algo="prim_heap" aria-pressed="false">Prim Min-Heap</button>
+          <button class="code-tab-btn" data-lc-algo="kruskal" aria-pressed="false">Kruskal DSU</button>
+          <button class="code-tab-btn" data-lc-algo="boruvka" aria-pressed="false">Borůvka DSU</button>
+        </div>
+        <button class="algo-action-btn" type="button" data-code-toggle aria-controls="lcCodePanel" aria-expanded="true">Ẩn mã</button>
+      </div>
 
+      <div class="grid-2 lc-studio">
+        <!-- Left: Interactive LeetCode 1584 Canvas + State Bar + Controls -->
+        <div class="card lc-graph-panel">
+          <!-- Playback Controls -->
+          <div class="lc-viz-controls">
+            <div class="lc-viz-btn-group">
+              <button class="ctrl-btn" id="lcPrevBtn" title="Lùi 1 bước">⏮ Lùi bước</button>
+              <button class="ctrl-btn primary" id="lcPlayBtn" title="Tự động chạy / Tạm dừng">▶ Tự động</button>
+              <button class="ctrl-btn" id="lcNextBtn" title="Tiến 1 bước">Bước tiếp ⏭</button>
+              <button class="ctrl-btn subtle" id="lcResetBtn" title="Đặt lại từ đầu">↺ Đặt lại</button>
+            </div>
+            <span class="step-badge" id="lcStepBadge">Bước 01 / 01</span>
+          </div>
           <!-- Compact State Bar -->
           <div class="lc-viz-state-bar">
             <div class="lc-viz-pill">
@@ -1030,9 +1041,12 @@ mst_edges = []
             </div>
           </div>
 
+          <!-- Fixed-height Step Narrative -->
+          <div class="lc-viz-narrative step-narrative" id="lcNarrativeText" role="region" aria-label="Giải thích bước mô phỏng" tabindex="0">Chọn thuật toán rồi bấm Bước tiếp hoặc Tự động để bắt đầu.</div>
+
           <!-- Interactive Coordinate Grid Canvas -->
           <div class="lc-viz-canvas-box">
-            <svg class="lc-viz-svg" id="lcVizSvg" viewBox="0 0 360 192" preserveAspectRatio="xMidYMid meet"></svg>
+            <svg class="lc-viz-svg" id="lcVizSvg" role="img" aria-label="Đồ thị năm điểm mẫu" viewBox="0 0 360 192" preserveAspectRatio="xMidYMid meet"></svg>
             <div class="lc-viz-legend">
               <span><span class="legend-dot emerald"></span> Cạnh MST</span>
               <span><span class="legend-dot cyan"></span> Đang xét</span>
@@ -1041,42 +1055,20 @@ mst_edges = []
             </div>
           </div>
 
-          <!-- Fixed-height Step Narrative -->
-          <div class="lc-viz-narrative">
-            <span id="lcNarrativeText">Sẵn sàng mô phỏng. Chọn thuật toán bên phải và bấm [Bước tiếp ⏭] hoặc [▶ Tự động].</span>
-          </div>
-
-          <!-- Playback Controls -->
-          <div class="lc-viz-controls">
-            <div class="lc-viz-btn-group">
-              <button class="ctrl-btn" id="lcPrevBtn" title="Lùi 1 bước">⏮ Lùi</button>
-              <button class="ctrl-btn primary" id="lcPlayBtn" title="Tự động chạy / Tạm dừng">▶ Tự động</button>
-              <button class="ctrl-btn" id="lcNextBtn" title="Tiến 1 bước">Tiếp ⏭</button>
-              <button class="ctrl-btn subtle" id="lcResetBtn" title="Đặt lại từ đầu">↺ Đặt lại</button>
-            </div>
-            <span class="step-badge" id="lcStepBadge">Bước 01 / 01</span>
-          </div>
         </div>
 
         <!-- Right: Interactive 4-Tab Line-by-Line Python Code Runner -->
-        <div class="card" style="display: flex; flex-direction: column;">
-          <div style="display: flex; justify-content: space-between; align-items: center; gap: 6px; margin-bottom: 6px; flex-wrap: wrap;">
-            <div class="card-num" style="margin-bottom: 0;">02 / MÃ NGUỒN &amp; THEO DÕI DÒNG CHẠY</div>
-            <div style="display: flex; align-items: center; gap: 6px;">
+        <div class="card lc-code-panel" id="lcCodePanel">
+          <div class="lc-code-heading">
+            <h3>Mã Python</h3>
+            <div class="lc-code-actions">
               <span class="lc-tag-best" id="lcActiveBadge">★ O(N²) · O(N)</span>
               <span class="code-badge-pill" id="lcLineBadge">Dòng 01</span>
               <button class="code-copy-inline-btn" id="lcCopyBtn" title="Sao chép mã nguồn đang xem">Sao chép</button>
             </div>
           </div>
 
-          <div class="code-tab-bar" id="lcCodeTabs" style="flex-wrap: wrap;">
-            <button class="code-tab-btn active" data-lc-algo="prim_no_heap">[ ★ Prim Array ]</button>
-            <button class="code-tab-btn" data-lc-algo="prim_heap">[ Prim Min-Heap ]</button>
-            <button class="code-tab-btn" data-lc-algo="kruskal">[ Kruskal DSU ]</button>
-            <button class="code-tab-btn" data-lc-algo="boruvka">[ Borůvka DSU ]</button>
-          </div>
-
-          <div class="code-container" style="margin-top: 0; border-top: none; flex: 1; display: flex; flex-direction: column;">
+          <div class="code-container lc-code-container">
             <div class="code-content compact lc-code-runner-content" id="lcCodeSnippet"></div>
           </div>
 

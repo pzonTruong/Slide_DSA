@@ -709,6 +709,7 @@ body::before {
 .algo-tabs {
   display: flex;
   align-items: center;
+  flex-wrap: wrap;
   gap: 6px;
   background: rgba(255, 255, 255, 0.03);
   padding: 3px 5px;
@@ -748,9 +749,6 @@ body::before {
   color: var(--text-1);
   letter-spacing: -0.4px;
   line-height: 1.2;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
 }
 
 .algo-main-desc {
@@ -759,11 +757,6 @@ body::before {
   margin-top: 4px;
   line-height: 1.45;
   max-width: 860px;
-  height: 42px;
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
 }
 
 .algo-metrics-block {
@@ -819,6 +812,8 @@ body::before {
 .algo-view-actions {
   display: flex;
   align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
   gap: 6px;
 }
 
@@ -849,28 +844,21 @@ body::before {
   border-color: var(--accent);
 }
 
-/* Lock Slide 9 container so inner steps never bounce outer slide scrollbars */
-#slide-9 {
-  overflow: hidden;
-  padding-right: 0;
-}
-
 /* 2. Main Visualizer Studio Layout (Split vs Stacked) */
 .algo-studio-layout {
   display: grid;
-  grid-template-columns: 1.16fr 1fr;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
   gap: 16px;
-  flex: 1;
-  min-height: 0;
-  overflow: hidden;
+  flex: 1 0 0;
+  min-height: 500px;
 }
 
 .algo-studio-layout.stacked {
   grid-template-columns: 1fr;
   grid-template-rows: auto auto;
-  overflow-y: auto;
-  padding-right: 6px;
-  gap: 16px;
+  flex: 0 0 auto;
+  min-height: 0;
 }
 
 .algo-studio-layout.stacked .algo-canvas-column,
@@ -880,7 +868,7 @@ body::before {
 }
 
 .algo-studio-layout.stacked .algo-canvas-wrapper {
-  height: 350px;
+  height: clamp(310px, 52vh, 470px);
   flex: none;
 }
 
@@ -922,7 +910,7 @@ body.visualizer-theater .presentation-viewport {
   background: var(--bg) !important;
   transform: none !important;
   will-change: auto !important;
-  overflow: hidden !important;
+  overflow-y: auto !important;
   display: flex !important;
   flex-direction: column !important;
 }
@@ -945,17 +933,19 @@ body.visualizer-theater .presentation-viewport {
   position: relative !important;
   width: 100% !important;
   height: auto !important;
-  flex: 1 !important;
-  min-height: 0 !important;
-  grid-template-columns: 1.3fr 1fr !important;
   gap: 18px !important;
   background: transparent !important;
   padding: 0 !important;
 }
 
-#slide-9.slide.active.theater-open .algo-studio-layout.stacked {
-  grid-template-columns: 1fr !important;
-  overflow-y: auto !important;
+.algo-studio-layout:has(> [hidden]),
+.lc-studio:has(> [hidden]) {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.algo-studio-layout > [hidden],
+.lc-studio > [hidden] {
+  display: none;
 }
 
 /* 3. Left Column: Canvas, State Bar, Controls */
@@ -967,6 +957,38 @@ body.visualizer-theater .presentation-viewport {
   min-height: 0;
   height: 100%;
   overflow: hidden;
+}
+
+.algo-state-details {
+  flex-shrink: 0;
+  color: var(--text-2);
+  font-size: 0.85rem;
+}
+
+.algo-state-details summary {
+  width: fit-content;
+  padding: 5px 8px;
+  cursor: pointer;
+}
+
+.algo-studio-layout:has(.algo-state-details[open]) {
+  min-height: 595px;
+}
+
+.algo-studio-layout:has(> [hidden]) {
+  grid-template-rows: auto;
+  flex: 1 0 auto;
+  min-height: 0;
+}
+
+.algo-studio-layout:has(> [hidden]) .algo-canvas-column {
+  height: auto;
+  overflow: visible;
+}
+
+.algo-studio-layout:has(> [hidden]) .algo-canvas-wrapper {
+  flex: none;
+  height: clamp(350px, 52vh, 460px);
 }
 
 /* State Bar (Fixed 2-row geometry -> Zero layout jump during AutoPlay) */
@@ -1127,12 +1149,11 @@ body.visualizer-theater .presentation-viewport {
   border-radius: var(--radius-sm);
   position: relative;
   flex: 1;
-  min-height: 220px;
+  min-height: 300px;
   overflow: hidden;
   box-shadow: inset 0 0 40px rgba(0, 0, 0, 0.7);
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
   user-select: none;
 }
 
@@ -1151,16 +1172,24 @@ body.visualizer-theater .presentation-viewport {
 .algo-isometric-svg {
   width: 100%;
   height: 100%;
+  min-height: 0;
   display: block;
   z-index: 1;
   position: relative;
 }
 
-/* Floating Zoom & Pan Dock */
+.canvas-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 10px;
+  padding: 4px 8px;
+  border-bottom: 1px solid var(--border);
+  z-index: 2;
+}
+
 .canvas-zoom-dock {
-  position: absolute;
-  top: 10px;
-  right: 12px;
   background: rgba(9, 12, 19, 0.88);
   backdrop-filter: blur(8px);
   border: 1px solid var(--border);
@@ -1203,11 +1232,7 @@ body.visualizer-theater .presentation-viewport {
   padding: 0 8px;
 }
 
-/* Floating Legend Dock */
 .canvas-legend-dock {
-  position: absolute;
-  bottom: 10px;
-  right: 12px;
   background: rgba(9, 12, 19, 0.85);
   backdrop-filter: blur(8px);
   border: 1px solid var(--border);
@@ -1215,10 +1240,12 @@ body.visualizer-theater .presentation-viewport {
   padding: 5px 12px;
   display: flex;
   align-items: center;
-  gap: 12px;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 4px 14px;
   z-index: 10;
   font-family: var(--font-mono);
-  font-size: 0.74rem;
+  font-size: 0.83rem;
   color: var(--text-2);
   pointer-events: none;
 }
@@ -1282,29 +1309,23 @@ body.visualizer-theater .presentation-viewport {
   color: #ffffff;
 }
 
-/* 5. Step Narration Bar (Fixed single-line height -> zero jump) */
+/* 5. Step Narration Bar */
+.step-narrative {
+  block-size: 64px;
+  flex: none;
+  overflow: auto;
+  overflow-wrap: anywhere;
+  scrollbar-gutter: stable;
+}
+
 .algo-narrative-bar {
   background: rgba(15, 17, 23, 0.85);
   border: 1px solid var(--border);
   border-radius: var(--radius-xs);
-  padding: 0 14px;
-  height: 38px;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  font-family: var(--font-mono);
-  font-size: 0.9rem;
+  padding: 8px 12px;
+  font-size: 0.96rem;
+  line-height: 1.4;
   color: var(--text-2);
-  flex-shrink: 0;
-  overflow: hidden;
-}
-
-.narrative-text {
-  flex: 1;
-  min-width: 0;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
 }
 
 /* 6. Execution Controls Dock (Fixed 2-row geometry -> zero squish/wrap at any viewport) */
@@ -1325,8 +1346,7 @@ body.visualizer-theater .presentation-viewport {
   display: flex;
   align-items: center;
   gap: 6px;
-  flex-wrap: nowrap;
-  overflow-x: auto;
+  flex-wrap: wrap;
 }
 
 .ctrl-btn {
@@ -1765,11 +1785,24 @@ body.visualizer-theater .presentation-viewport {
 
 /* Responsive adjustments */
 @media (max-width: 1100px) {
+  .algo-header-bar {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .algo-title-block {
+    flex-basis: 100%;
+  }
+  .algo-metrics-block {
+    align-items: flex-start;
+  }
+  .algo-view-actions {
+    justify-content: flex-start;
+  }
   .algo-studio-layout {
     grid-template-columns: 1fr;
     grid-template-rows: auto auto;
-    overflow-y: auto;
-    padding-right: 6px;
+    flex: 0 0 auto;
+    min-height: 0;
   }
   .algo-canvas-column,
   .algo-code-column {
@@ -2599,9 +2632,6 @@ body.visualizer-theater .presentation-viewport {
 }
 
 .canvas-drag-hint {
-  position: absolute;
-  top: 10px;
-  left: 12px;
   background: rgba(9, 12, 19, 0.85);
   backdrop-filter: blur(8px);
   border: 1px solid var(--border);
@@ -2610,7 +2640,6 @@ body.visualizer-theater .presentation-viewport {
   font-family: var(--font-mono);
   font-size: 0.72rem;
   color: var(--text-2);
-  z-index: 12;
   pointer-events: none;
   display: flex;
   align-items: center;
@@ -3101,10 +3130,65 @@ body.visualizer-theater .presentation-viewport {
 /* =====================================================================
    LEETCODE 1584 INTERACTIVE VISUALIZER & LINE-BY-LINE CODE RUNNER
    ===================================================================== */
+#slide-11 .slide-header {
+  margin-bottom: 12px;
+}
+
+#slide-11 .slide-title {
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
+}
+
+.lc-toolbar,
+.lc-code-heading,
+.lc-code-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.lc-toolbar {
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.lc-toolbar .code-tab-bar {
+  flex-wrap: wrap;
+  margin: 0;
+}
+
+.lc-studio {
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  gap: 16px;
+}
+
+.lc-graph-panel,
+.lc-code-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+  padding: 14px;
+}
+
+.lc-code-heading {
+  justify-content: space-between;
+}
+
+.lc-code-heading h3 {
+  font-size: 1rem;
+}
+
+.lc-code-container {
+  margin-top: 0;
+  flex: 1;
+}
+
 .lc-viz-state-bar {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  flex-wrap: wrap;
   gap: 8px;
   min-height: 34px;
   padding: 5px 10px;
@@ -3112,7 +3196,7 @@ body.visualizer-theater .presentation-viewport {
   border: 1px solid var(--border);
   border-radius: var(--radius-xs);
   font-family: var(--font-mono);
-  font-size: 0.74rem;
+  font-size: 0.86rem;
 }
 
 .lc-viz-pill {
@@ -3120,9 +3204,8 @@ body.visualizer-theater .presentation-viewport {
   align-items: center;
   gap: 5px;
   color: var(--text-2);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  flex-wrap: wrap;
+  min-width: 0;
 }
 
 .lc-viz-pill strong {
@@ -3130,7 +3213,8 @@ body.visualizer-theater .presentation-viewport {
 }
 
 .lc-viz-pill.cost strong {
-  color: #34d399;
+  color: var(--accent-emerald);
+  font-size: 1.17rem;
 }
 
 .lc-viz-canvas-box {
@@ -3143,34 +3227,35 @@ body.visualizer-theater .presentation-viewport {
 
 .lc-viz-svg {
   width: 100%;
-  height: 192px;
+  height: clamp(245px, 36vh, 350px);
   display: block;
+}
+
+.lc-studio:has(> [hidden]) .lc-viz-svg {
+  height: clamp(280px, 52vh, 460px);
 }
 
 .lc-viz-legend {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 12px;
+  flex-wrap: wrap;
+  gap: 4px 14px;
   padding: 5px 8px;
   border-top: 1px solid var(--border);
   font-family: var(--font-mono);
-  font-size: 0.68rem;
+  font-size: 0.83rem;
   color: var(--text-3);
   background: rgba(0, 0, 0, 0.22);
 }
 
 .lc-viz-narrative {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  min-height: 40px;
   padding: 6px 10px;
   background: var(--bg-subtle);
   border: 1px solid var(--border);
   border-left: 3px solid var(--accent);
   border-radius: var(--radius-xs);
-  font-size: 0.8rem;
+  font-size: 0.96rem;
   line-height: 1.38;
   color: var(--text-1);
 }
@@ -3187,21 +3272,33 @@ body.visualizer-theater .presentation-viewport {
   display: flex;
   align-items: center;
   gap: 5px;
+  flex-wrap: wrap;
+}
+
+#slide-9 .ctrl-btn,
+#slide-11 .ctrl-btn {
+  min-height: 34px;
+  font-size: 0.9rem;
 }
 
 .lc-code-runner-content {
   padding: 8px 0 !important;
-  max-height: 318px;
-  height: 318px;
+  height: clamp(300px, 42vh, 400px);
   overflow-y: auto;
   overflow-x: auto;
+}
+
+.code-content.compact.lc-code-runner-content {
+  font-size: 0.91rem;
+  max-height: none;
+  position: relative;
 }
 
 .lc-code-line {
   display: block;
   white-space: pre;
-  height: 22px;
-  line-height: 22px;
+  height: 26px;
+  line-height: 26px;
   padding: 0 12px 0 6px;
   border-left: 3px solid transparent;
   transition: background 0.14s ease, border-color 0.14s ease;
@@ -3229,7 +3326,6 @@ body.visualizer-theater .presentation-viewport {
 }
 
 .lc-watch-bar {
-  margin-top: 8px;
   padding: 6px 10px;
   background: var(--bg-subtle);
   border: 1px solid var(--border);
@@ -3237,10 +3333,8 @@ body.visualizer-theater .presentation-viewport {
   font-family: var(--font-mono);
   font-size: 0.73rem;
   color: var(--text-2);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
+  display: grid;
+  gap: 4px;
   min-height: 32px;
   overflow: hidden;
 }
@@ -3249,9 +3343,30 @@ body.visualizer-theater .presentation-viewport {
   color: #38bdf8;
   background: transparent;
   padding: 0;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 1100px) {
+  .lc-studio {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 700px) {
+  #slide-9,
+  #slide-11 {
+    width: calc(100% - 32px);
+  }
+
+  .controls-scrubber-group {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .state-vars-group {
+    display: flex;
+    flex-wrap: wrap;
+  }
 }
 
 /* Light Mode Overrides for LeetCode 1584 Visualizer */

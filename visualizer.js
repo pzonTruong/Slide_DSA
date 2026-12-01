@@ -10,7 +10,7 @@ const ALGO_CONFIGS = {
     id: 'kruskal',
     name: 'Thuật toán Kruskal (MST + DSU)',
     category: '08 / Trực quan hóa & Mô phỏng tương tác',
-    description: 'Xây dựng Cây bao trùm nhỏ nhất bằng cách quét toàn bộ cạnh tăng dần, kết hợp Disjoint Set Union (DSU) nén đường đi để loại bỏ chu trình.',
+    description: 'Xét cạnh theo trọng số tăng dần và dùng DSU để tránh chu trình.',
     timeComp: 'O(E log E)',
     spaceComp: 'O(V)',
     filename: 'kruskal_mst.py - Python',
@@ -36,7 +36,7 @@ const ALGO_CONFIGS = {
     id: 'prim',
     name: 'Thuật toán Prim (Min-Heap + Cut Property)',
     category: '08 / Trực quan hóa & Mô phỏng tương tác',
-    description: 'Nuôi lớn một cây liên thông duy nhất từ 1 trạm gốc, liên tục kết nạp cạnh có chi phí nhỏ nhất băng qua lát cắt (Cut Property) bằng Min-Heap.',
+    description: 'Dùng Min-Heap để chọn cạnh nhẹ nhất nối cây với một trạm chưa thăm.',
     timeComp: 'O(E log V)',
     spaceComp: 'O(V)',
     filename: 'prim_mst.py - Python',
@@ -64,7 +64,7 @@ const ALGO_CONFIGS = {
     id: 'boruvka',
     name: 'Thuật toán Borůvka (Khử song song)',
     category: '08 / Trực quan hóa & Mô phỏng tương tác',
-    description: 'Thuật toán MST song song đầu tiên trong lịch sử (1926): Trong mỗi vòng lặp, mọi cụm đồng thời tìm cạnh rẻ nhất nối ra ngoài và gộp lại.',
+    description: 'Mỗi cụm chọn cạnh nhẹ nhất nối ra ngoài, sau đó các cụm gộp lại.',
     timeComp: 'O(E log V)',
     spaceComp: 'O(V + E)',
     filename: 'boruvka_mst.py - Python',
@@ -874,11 +874,9 @@ function switchAlgorithm(algoId) {
 
   // Update Algo Tab active pill
   document.querySelectorAll('.algo-tab-btn').forEach(btn => {
-    if (btn.dataset.algo === algoId) {
-      btn.classList.add('active');
-    } else {
-      btn.classList.remove('active');
-    }
+    const selected = btn.dataset.algo === algoId;
+    btn.classList.toggle('active', selected);
+    btn.setAttribute('aria-pressed', String(selected));
   });
 
   // Dynamic variable labels according to algorithm semantics
@@ -1055,9 +1053,10 @@ function renderCurrentStep() {
 
   // 5. Update Narrative Bar
   const narrativeEl = document.getElementById('algoNarrativeText');
-  if (narrativeEl) {
+  if (narrativeEl && narrativeEl.textContent !== step.narrative) {
     narrativeEl.textContent = step.narrative;
     narrativeEl.title = step.narrative;
+    narrativeEl.scrollTop = 0;
   }
 
   // 6. Update Scrubber & Counter Badges
@@ -1340,7 +1339,7 @@ function renderIsometricCanvas(cState) {
       pillText.setAttribute('text-anchor', 'middle');
       pillText.setAttribute('fill', pillTextCol);
       pillText.setAttribute('font-family', 'JetBrains Mono');
-      pillText.setAttribute('font-size', '11.5');
+      pillText.setAttribute('font-size', '14');
       pillText.setAttribute('font-weight', '700');
       pillText.textContent = `${e.w}k`;
 
@@ -1449,7 +1448,7 @@ function renderIsometricCanvas(cState) {
     text.setAttribute('text-anchor', 'middle');
     text.setAttribute('fill', isLight ? '#0f172a' : '#ffffff');
     text.setAttribute('font-family', 'JetBrains Mono');
-    text.setAttribute('font-size', '11.5');
+    text.setAttribute('font-size', '14');
     text.setAttribute('font-weight', '700');
     text.setAttribute('pointer-events', 'none');
     text.textContent = p.id;
@@ -1462,7 +1461,7 @@ function renderIsometricCanvas(cState) {
     labelBg.setAttribute('x', String(-labelW / 2));
     labelBg.setAttribute('y', '24');
     labelBg.setAttribute('width', String(labelW));
-    labelBg.setAttribute('height', '17');
+    labelBg.setAttribute('height', '20');
     labelBg.setAttribute('rx', '4');
     labelBg.setAttribute('fill', isLight ? 'rgba(255, 255, 255, 0.92)' : 'rgba(9, 12, 19, 0.85)');
     labelBg.setAttribute('stroke', isLight ? 'rgba(148, 163, 184, 0.45)' : 'rgba(255, 255, 255, 0.12)');
@@ -1471,11 +1470,11 @@ function renderIsometricCanvas(cState) {
     g.appendChild(labelBg);
 
     const nameLabel = document.createElementNS('http://www.w3.org/2000/svg', 'text');
-    nameLabel.setAttribute('y', '36');
+    nameLabel.setAttribute('y', '38');
     nameLabel.setAttribute('text-anchor', 'middle');
     nameLabel.setAttribute('fill', isLight ? '#0f172a' : '#e2e8f0');
     nameLabel.setAttribute('font-family', 'Inter');
-    nameLabel.setAttribute('font-size', '10.5');
+    nameLabel.setAttribute('font-size', '13');
     nameLabel.setAttribute('font-weight', '600');
     nameLabel.setAttribute('pointer-events', 'none');
     nameLabel.textContent = shortName;
@@ -1563,7 +1562,7 @@ function pauseAutoPlay() {
   }
   const playBtn = document.getElementById('ctrlAutoPlayBtn');
   if (playBtn) {
-    playBtn.textContent = '▶ Tự động (Play)';
+    playBtn.textContent = '▶ Tự động';
     playBtn.classList.remove('playing');
   }
 }
@@ -1685,7 +1684,7 @@ function setupViewControls() {
     isoBtn.addEventListener('click', () => {
       vizState.viewMode = vizState.viewMode === 'iso' ? '2d' : 'iso';
       if (isoBtnText) {
-        isoBtnText.textContent = vizState.viewMode === 'iso' ? '2.5D Isometric' : '2D Mặt phẳng';
+        isoBtnText.textContent = vizState.viewMode === 'iso' ? 'Góc nhìn 2.5D' : 'Góc nhìn 2D';
       }
       isoBtn.classList.toggle('active', vizState.viewMode === 'iso');
       renderCurrentStep();
@@ -1698,7 +1697,7 @@ function setupViewControls() {
       vizState.layoutMode = vizState.layoutMode === 'split' ? 'stacked' : 'split';
       studioLayout.classList.toggle('stacked', vizState.layoutMode === 'stacked');
       if (layoutBtnText) {
-        layoutBtnText.textContent = vizState.layoutMode === 'split' ? 'Chia đôi (Split)' : 'Xếp dọc (Stacked)';
+        layoutBtnText.textContent = vizState.layoutMode === 'split' ? 'Chia đôi' : 'Xếp dọc';
       }
       layoutBtn.classList.toggle('active', vizState.layoutMode === 'stacked');
     });
@@ -1716,7 +1715,7 @@ function setupViewControls() {
       theaterBtn.classList.toggle('active', vizState.theaterMode);
       const labelSpan = theaterBtn.querySelector('span:last-child');
       if (labelSpan) {
-        labelSpan.textContent = vizState.theaterMode ? 'Thoát Toàn cảnh (Esc)' : 'Toàn cảnh (Theater)';
+        labelSpan.textContent = vizState.theaterMode ? 'Thoát toàn cảnh (Esc)' : 'Toàn cảnh';
       }
       const iconSpan = theaterBtn.querySelector('.btn-icon');
       if (iconSpan) {
@@ -1808,31 +1807,23 @@ if (typeof window !== 'undefined') {
   window.resetZoom = resetZoom;
 }
 
+function clientToSvgSpace(svg, clientX, clientY) {
+  const transform = svg.getScreenCTM();
+  if (!transform) return null;
+  const point = svg.createSVGPoint();
+  point.x = clientX;
+  point.y = clientY;
+  return point.matrixTransform(transform.inverse());
+}
+
 function clientToIsoSpace(clientX, clientY) {
   const svg = document.getElementById('algoIsoSvg');
-  const container = document.getElementById('isoZoomContainer');
-  if (svg && container && typeof svg.createSVGPoint === 'function' && typeof container.getScreenCTM === 'function') {
-    const ctm = container.getScreenCTM();
-    if (ctm) {
-      const pt = svg.createSVGPoint();
-      pt.x = clientX;
-      pt.y = clientY;
-      const localPt = pt.matrixTransform(ctm.inverse());
-      return { x: localPt.x, y: localPt.y };
-    }
-  }
-  if (svg && typeof svg.getBoundingClientRect === 'function') {
-    const rect = svg.getBoundingClientRect();
-    const w = rect.width || 840;
-    const h = rect.height || 460;
-    const svgX = ((clientX - rect.left) / w) * 840;
-    const svgY = ((clientY - rect.top) / h) * 460;
-    return {
-      x: (svgX - vizZoom.x) / vizZoom.scale,
-      y: (svgY - vizZoom.y) / vizZoom.scale
-    };
-  }
-  return { x: 420, y: 230 };
+  const point = svg && clientToSvgSpace(svg, clientX, clientY);
+  if (!point) return { x: 420, y: 230 };
+  return {
+    x: (point.x - vizZoom.x) / vizZoom.scale,
+    y: (point.y - vizZoom.y) / vizZoom.scale
+  };
 }
 
 function setupZoomAndPanControls() {
@@ -1869,27 +1860,28 @@ function setupZoomAndPanControls() {
     wrapper.dataset.bound = '1';
 
     // Wheel zoom on Canvas
-    wrapper.addEventListener('wheel', (e) => {
+    svg.addEventListener('wheel', (e) => {
+      const point = clientToSvgSpace(svg, e.clientX, e.clientY);
+      if (!point) return;
       e.preventDefault();
-      const rect = svg.getBoundingClientRect();
-      const svgPointX = ((e.clientX - rect.left) / (rect.width || 840)) * 840;
-      const svgPointY = ((e.clientY - rect.top) / (rect.height || 460)) * 460;
 
       const factor = e.deltaY < 0 ? 1.15 : 0.87;
       const targetScale = Math.max(vizZoom.minScale, Math.min(vizZoom.maxScale, Number((vizZoom.scale * factor).toFixed(2))));
 
-      vizZoom.x = svgPointX - (svgPointX - vizZoom.x) * (targetScale / vizZoom.scale);
-      vizZoom.y = svgPointY - (svgPointY - vizZoom.y) * (targetScale / vizZoom.scale);
+      vizZoom.x = point.x - (point.x - vizZoom.x) * (targetScale / vizZoom.scale);
+      vizZoom.y = point.y - (point.y - vizZoom.y) * (targetScale / vizZoom.scale);
       vizZoom.scale = targetScale;
       applyZoomTransform();
     }, { passive: false });
 
     // Background Drag Pan (only when NOT grabbing a node or dock)
-    wrapper.addEventListener('mousedown', (e) => {
-      if (e.target.closest('.canvas-zoom-dock') || e.target.closest('.canvas-legend-dock') || e.target.closest('.iso-node-group')) return;
+    svg.addEventListener('mousedown', (e) => {
+      if (e.target.closest('.iso-node-group')) return;
+      const point = clientToSvgSpace(svg, e.clientX, e.clientY);
+      if (!point) return;
       vizZoom.isDragging = true;
-      vizZoom.startX = e.clientX;
-      vizZoom.startY = e.clientY;
+      vizZoom.startX = point.x;
+      vizZoom.startY = point.y;
       vizZoom.originX = vizZoom.x;
       vizZoom.originY = vizZoom.y;
       wrapper.style.cursor = 'grabbing';
@@ -1917,11 +1909,10 @@ function setupZoomAndPanControls() {
 
       // Priority 2: Canvas Panning
       if (vizZoom.isDragging) {
-        const rect = svg.getBoundingClientRect();
-        const scaleX = 840 / (rect.width || 840);
-        const scaleY = 460 / (rect.height || 460);
-        vizZoom.x = (vizZoom.originX || 0) + (e.clientX - vizZoom.startX) * scaleX;
-        vizZoom.y = (vizZoom.originY || 0) + (e.clientY - vizZoom.startY) * scaleY;
+        const point = clientToSvgSpace(svg, e.clientX, e.clientY);
+        if (!point) return;
+        vizZoom.x = vizZoom.originX + point.x - vizZoom.startX;
+        vizZoom.y = vizZoom.originY + point.y - vizZoom.startY;
         applyZoomTransform();
       }
     };
@@ -1946,8 +1937,8 @@ function setupZoomAndPanControls() {
       window.addEventListener('touchend', handlePointerUp);
     }
 
-    wrapper.addEventListener('dblclick', (e) => {
-      if (e.target.closest('.canvas-zoom-dock') || e.target.closest('.canvas-legend-dock') || e.target.closest('.iso-node-group')) return;
+    svg.addEventListener('dblclick', (e) => {
+      if (e.target.closest('.iso-node-group')) return;
       resetZoom();
     });
   }

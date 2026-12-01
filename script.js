@@ -83,6 +83,9 @@ function updateSlideView() {
       try { pauseAutoPlayVisualizer(); } catch (e) {}
     }
   }
+  if (state.currentSlide !== 11 && typeof window.stopLeetCodeAutoPlay === 'function') {
+    window.stopLeetCodeAutoPlay();
+  }
 
   // Refresh interactive slide canvases upon entering
   if (state.currentSlide === 9 && typeof renderCurrentStep === 'function') {
@@ -110,9 +113,6 @@ window.prevSlide = prevSlide;
 
 function goToSlide(num) {
   if (num >= 1 && num <= state.totalSlides) {
-    if (num !== 11 && typeof window.stopLeetCodeAutoPlay === 'function') {
-      window.stopLeetCodeAutoPlay();
-    }
     state.currentSlide = num;
     updateSlideView();
   }
@@ -207,6 +207,19 @@ function setupEventListeners() {
   bindOnce(toggleTimerBtn, toggleTimer);
   bindOnce(resetTimerBtn, resetTimer);
 
+  document.querySelectorAll('[data-code-toggle]').forEach(button => {
+    const panel = document.getElementById(button.getAttribute('aria-controls'));
+    bindOnce(button, () => {
+      panel.hidden = !panel.hidden;
+      button.setAttribute('aria-expanded', String(!panel.hidden));
+      button.textContent = panel.hidden ? 'Hiện mã' : 'Ẩn mã';
+      if (!panel.hidden) {
+        if (state.currentSlide === 9) window.renderCurrentStep?.();
+        if (state.currentSlide === 11) window.renderLeetCodeStep?.();
+      }
+    });
+  });
+
   const progressTrack = document.getElementById('progressTrack');
   if (progressTrack && !progressTrack.dataset.bound) {
     progressTrack.dataset.bound = '1';
@@ -228,6 +241,9 @@ function setupEventListeners() {
         }
         return;
       }
+
+      if (e.target.matches?.('input[type="range"], .step-narrative')) return;
+      if (e.key === ' ' && e.target.closest?.('#slide-9 button, #slide-11 button, .algo-state-details summary')) return;
 
       switch (e.key) {
         case 'ArrowRight':
@@ -1184,11 +1200,11 @@ function initLeetCodeTabs() {
     if (!svg) return;
     const isLight = document.documentElement.getAttribute('data-theme') === 'light';
     const gridColor = isLight ? 'rgba(148,163,184,0.28)' : 'rgba(148,163,184,0.16)';
-    const axisLabelColor = isLight ? '#64748b' : '#64748b';
+    const axisLabelColor = isLight ? '#475569' : '#94a3b8';
     const baseEdgeColor = isLight ? 'rgba(100,116,139,0.22)' : 'rgba(148,163,184,0.16)';
     const nodeTextColor = isLight ? '#0f172a' : '#e2e8f0';
     const nodeUnvisitedFill = isLight ? '#cbd5e1' : '#334155';
-    const nodeUnvisitedStroke = isLight ? '#64748b' : '#64748b';
+    const nodeUnvisitedStroke = isLight ? '#475569' : '#94a3b8';
 
     const sameEdge = (e1, e2) => {
       if (!e1 || !e2) return false;
@@ -1197,13 +1213,14 @@ function initLeetCodeTabs() {
 
     let out = '';
     // Coordinate axes
-    out += `<line x1="34" y1="168" x2="338" y2="168" stroke="${gridColor}" stroke-width="1.2" />`;
+    out += `<line x1="34" y1="162" x2="338" y2="162" stroke="${gridColor}" stroke-width="1.2" />`;
     out += `<line x1="48" y1="14" x2="48" y2="176" stroke="${gridColor}" stroke-width="1.2" />`;
-    out += `<text x="332" y="180" fill="${axisLabelColor}" font-size="8" font-family="JetBrains Mono">x</text>`;
-    out += `<text x="36" y="20" fill="${axisLabelColor}" font-size="8" font-family="JetBrains Mono">y</text>`;
+    out += `<text x="332" y="178" fill="${axisLabelColor}" font-size="10" font-family="JetBrains Mono">x</text>`;
+    out += `<text x="34" y="21" fill="${axisLabelColor}" font-size="10" font-family="JetBrains Mono">y</text>`;
 
-    // Background faint candidate edges
-    ALL_CANDIDATE_EDGES.forEach(([u, v, w]) => {
+    // Background candidates are only relevant while the tree is still growing.
+    const candidateEdges = step.mst.length < LC_POINTS.length - 1 ? ALL_CANDIDATE_EDGES : [];
+    candidateEdges.forEach(([u, v]) => {
       const p1 = LC_POINTS[u], p2 = LC_POINTS[v];
       const inMst = step.mst.some(m => sameEdge(m, [u, v]));
       const isActive = sameEdge(step.activeEdge, [u, v]);
@@ -1220,27 +1237,27 @@ function initLeetCodeTabs() {
       const mx = (p1.sx + p2.sx) / 2, my = (p1.sy + p2.sy) / 2;
       out += `<line x1="${p1.sx}" y1="${p1.sy}" x2="${p2.sx}" y2="${p2.sy}" stroke="#ef4444" stroke-width="2" stroke-dasharray="4,3" />`;
       out += `<rect x="${mx - 14}" y="${my - 8}" width="28" height="14" rx="3" fill="rgba(239,68,68,0.18)" stroke="#ef4444" stroke-width="0.8" />`;
-      out += `<text x="${mx}" y="${my + 2}" fill="#ef4444" font-size="8" font-family="JetBrains Mono" font-weight="bold" text-anchor="middle">✕ ${w}</text>`;
+      out += `<text x="${mx}" y="${my + 3.5}" fill="${isLight ? '#b91c1c' : '#fca5a5'}" font-size="10" font-family="JetBrains Mono" font-weight="bold" text-anchor="middle">✕ ${w}</text>`;
     }
 
     // MST edges
     step.mst.forEach(([u, v, w]) => {
       const p1 = LC_POINTS[u], p2 = LC_POINTS[v];
       const mx = (p1.sx + p2.sx) / 2, my = (p1.sy + p2.sy) / 2;
-      out += `<line x1="${p1.sx}" y1="${p1.sy}" x2="${p2.sx}" y2="${p2.sy}" stroke="#10b981" stroke-width="2.8" />`;
+      out += `<line x1="${p1.sx}" y1="${p1.sy}" x2="${p2.sx}" y2="${p2.sy}" stroke="${isLight ? '#059669' : '#34d399'}" stroke-width="3.4" />`;
       out += `<rect x="${mx - 10}" y="${my - 8}" width="20" height="14" rx="3" fill="${isLight ? '#ecfdf5' : '#064e3b'}" stroke="#10b981" stroke-width="0.9" />`;
-      out += `<text x="${mx}" y="${my + 2}" fill="${isLight ? '#047857' : '#34d399'}" font-size="8.5" font-family="JetBrains Mono" font-weight="bold" text-anchor="middle">${w}</text>`;
+      out += `<text x="${mx}" y="${my + 3.5}" fill="${isLight ? '#047857' : '#34d399'}" font-size="11" font-family="JetBrains Mono" font-weight="bold" text-anchor="middle">${w}</text>`;
     });
 
     // Active edge (with Manhattan L-path preview)
-    if (step.activeEdge) {
+    if (step.activeEdge && !step.mst.some(edge => sameEdge(edge, step.activeEdge))) {
       const [u, v, w] = step.activeEdge;
       const p1 = LC_POINTS[u], p2 = LC_POINTS[v];
       const mx = (p1.sx + p2.sx) / 2, my = (p1.sy + p2.sy) / 2;
       out += `<polyline points="${p1.sx},${p1.sy} ${p2.sx},${p1.sy} ${p2.sx},${p2.sy}" fill="none" stroke="rgba(56,189,248,0.45)" stroke-width="1.3" stroke-dasharray="3,2" />`;
       out += `<line x1="${p1.sx}" y1="${p1.sy}" x2="${p2.sx}" y2="${p2.sy}" stroke="#38bdf8" stroke-width="2.6" />`;
       out += `<rect x="${mx - 11}" y="${my - 8}" width="22" height="14" rx="3" fill="${isLight ? '#e0f2fe' : '#0c4a6e'}" stroke="#38bdf8" stroke-width="1" />`;
-      out += `<text x="${mx}" y="${my + 2}" fill="${isLight ? '#0369a1' : '#7dd3fc'}" font-size="8.5" font-family="JetBrains Mono" font-weight="bold" text-anchor="middle">${w}</text>`;
+      out += `<text x="${mx}" y="${my + 3.5}" fill="${isLight ? '#0369a1' : '#7dd3fc'}" font-size="11" font-family="JetBrains Mono" font-weight="bold" text-anchor="middle">${w}</text>`;
     }
 
     // Points P0..P4
@@ -1253,12 +1270,13 @@ function initLeetCodeTabs() {
       if (isActive) {
         out += `<circle cx="${pt.sx}" cy="${pt.sy}" r="13" fill="rgba(245,158,11,0.22)" />`;
       }
-      out += `<circle cx="${pt.sx}" cy="${pt.sy}" r="8" fill="${fill}" stroke="${stroke}" stroke-width="1.8" />`;
-      out += `<text x="${pt.sx}" y="${pt.sy + 3}" fill="#ffffff" font-size="8" font-family="JetBrains Mono" font-weight="bold" text-anchor="middle">${pt.id}</text>`;
+      out += `<circle cx="${pt.sx}" cy="${pt.sy}" r="9" fill="${fill}" stroke="${stroke}" stroke-width="1.8" />`;
+      const idColor = isLight || isVisited || isActive ? '#0f172a' : '#f8fafc';
+      out += `<text x="${pt.sx}" y="${pt.sy + 3.5}" fill="${idColor}" font-size="10" font-family="JetBrains Mono" font-weight="bold" text-anchor="middle">${pt.id}</text>`;
       const ly = pt.id === 2 ? pt.sy + 4 : (pt.id === 0 || pt.id === 4 ? pt.sy + 18 : pt.sy - 12);
       const lx = pt.id === 2 ? pt.sx + 14 : pt.sx;
       const anchor = pt.id === 2 ? 'start' : 'middle';
-      out += `<text x="${lx}" y="${ly}" fill="${nodeTextColor}" font-size="8" font-family="JetBrains Mono" text-anchor="${anchor}">(${pt.x},${pt.y})</text>`;
+      out += `<text x="${lx}" y="${ly}" fill="${nodeTextColor}" font-size="10" font-family="JetBrains Mono" text-anchor="${anchor}">(${pt.x},${pt.y})</text>`;
     });
 
     svg.innerHTML = out;
@@ -1288,7 +1306,10 @@ function initLeetCodeTabs() {
     if (lineBadge) lineBadge.textContent = `Dòng ${String(step.line).padStart(2, '0')}`;
     if (varStateEl) varStateEl.textContent = step.op;
     if (varCostEl) varCostEl.textContent = String(step.cost);
-    if (narrativeEl) narrativeEl.textContent = step.text;
+    if (narrativeEl && narrativeEl.textContent !== step.text) {
+      narrativeEl.textContent = step.text;
+      narrativeEl.scrollTop = 0;
+    }
     if (watchStateEl) watchStateEl.textContent = step.w1;
     if (watchExtraEl) watchExtraEl.textContent = step.w2;
     if (stepBadge) stepBadge.textContent = `Bước ${String(curStep + 1).padStart(2, '0')} / ${String(algo.steps.length).padStart(2, '0')}`;
@@ -1317,8 +1338,10 @@ function initLeetCodeTabs() {
     const btns = tabsWrap.querySelectorAll('[data-lc-algo]');
     btns.forEach(btn => {
       btn.addEventListener('click', () => {
-        btns.forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
+        btns.forEach(tab => {
+          tab.classList.toggle('active', tab === btn);
+          tab.setAttribute('aria-pressed', String(tab === btn));
+        });
         switchLcAlgo(btn.dataset.lcAlgo);
       });
     });
