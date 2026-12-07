@@ -12,7 +12,7 @@ const ALGO_CONFIGS = {
     category: '08 / Trực quan hóa & Mô phỏng tương tác',
     description: 'Xét cạnh theo trọng số tăng dần và dùng DSU để tránh chu trình.',
     timeComp: 'O(E log E)',
-    spaceComp: 'O(V)',
+    spaceComp: 'O(V + E)',
     filename: 'kruskal_mst.py - Python',
     codeLines: [
       { num: 1, html: `<span class="tok-kw">def</span> <span class="tok-fn">kruskal_mst</span>(<span class="tok-var">edges</span>, <span class="tok-var">num_nodes</span>):` },
@@ -34,11 +34,11 @@ const ALGO_CONFIGS = {
   },
   prim: {
     id: 'prim',
-    name: 'Thuật toán Prim (Min-Heap + Cut Property)',
+    name: 'Thuật toán Prim (Lazy Min-Heap + Cut Property)',
     category: '08 / Trực quan hóa & Mô phỏng tương tác',
     description: 'Dùng Min-Heap để chọn cạnh nhẹ nhất nối cây với một trạm chưa thăm.',
     timeComp: 'O(E log V)',
-    spaceComp: 'O(V)',
+    spaceComp: 'O(V + E)',
     filename: 'prim_mst.py - Python',
     codeLines: [
       { num: 1, html: `<span class="tok-kw">def</span> <span class="tok-fn">prim_mst</span>(<span class="tok-var">adj</span>, <span class="tok-var">start_node</span>, <span class="tok-var">num_nodes</span>):` },
@@ -58,6 +58,35 @@ const ALGO_CONFIGS = {
       { num: 15, html: `                <span class="tok-kw">if</span> <span class="tok-var">nxt</span> <span class="tok-kw">not in</span> <span class="tok-var">visited</span>:` },
       { num: 16, html: `                    <span class="tok-fn">heappush</span>(<span class="tok-var">pq</span>, (<span class="tok-var">nw</span>, <span class="tok-var">v</span>, <span class="tok-var">nxt</span>))` },
       { num: 17, html: `    <span class="tok-kw">return</span> <span class="tok-var">mst_edges</span>, <span class="tok-var">total_cost</span>` }
+    ]
+  },
+  eager_prim: {
+    id: 'eager_prim',
+    name: 'Thuật toán Prim (Eager / IndexedMinHeap)',
+    category: '08 / Trực quan hóa & Mô phỏng tương tác',
+    description: 'Chỉ giữ mỗi đỉnh chưa thăm tối đa 1 lần trong IndexedMinHeap; cập nhật tại chỗ bằng decrease_key.',
+    timeComp: 'O(E log V)',
+    spaceComp: 'PQ O(V) · O(V+E)',
+    filename: 'eager_prim_mst.py - Python',
+    codeLines: [
+      { num: 1, html: `<span class="tok-kw">def</span> <span class="tok-fn">eager_prim_mst</span>(<span class="tok-var">adj</span>, <span class="tok-var">start</span>, <span class="tok-var">num_nodes</span>):` },
+      { num: 2, html: `    <span class="tok-var">visited</span> <span class="tok-op">=</span> <span class="tok-fn">set</span>()` },
+      { num: 3, html: `    <span class="tok-var">dist_to</span> <span class="tok-op">=</span> {<span class="tok-var">start</span>: <span class="tok-num">0.0</span>}; <span class="tok-var">edge_to</span> <span class="tok-op">=</span> {}` },
+      { num: 4, html: `    <span class="tok-var">pq</span> <span class="tok-op">=</span> <span class="tok-fn">IndexedMinHeap</span>(); <span class="tok-var">pq</span>.<span class="tok-fn">insert</span>(<span class="tok-var">start</span>, <span class="tok-num">0.0</span>)` },
+      { num: 5, html: `    <span class="tok-var">mst_edges</span>, <span class="tok-var">total_cost</span> <span class="tok-op">=</span> [], <span class="tok-num">0.0</span>` },
+      { num: 6, html: `    <span class="tok-kw">while</span> <span class="tok-kw">not</span> <span class="tok-var">pq</span>.<span class="tok-fn">is_empty</span>():` },
+      { num: 7, html: `        <span class="tok-var">u</span>, <span class="tok-var">w</span> <span class="tok-op">=</span> <span class="tok-var">pq</span>.<span class="tok-fn">pop</span>()  <span class="tok-comment"># Đỉnh nhẹ nhất (PQ ≤ V)</span>` },
+      { num: 8, html: `        <span class="tok-var">visited</span>.<span class="tok-fn">add</span>(<span class="tok-var">u</span>)` },
+      { num: 9, html: `        <span class="tok-kw">if</span> <span class="tok-var">u</span> <span class="tok-kw">in</span> <span class="tok-var">edge_to</span>:` },
+      { num: 10, html: `            <span class="tok-var">mst_edges</span>.<span class="tok-fn">append</span>((<span class="tok-var">edge_to</span>[<span class="tok-var">u</span>], <span class="tok-var">u</span>, <span class="tok-var">w</span>)); <span class="tok-var">total_cost</span> <span class="tok-op">+=</span> <span class="tok-var">w</span>` },
+      { num: 11, html: `        <span class="tok-kw">for</span> <span class="tok-var">v</span>, <span class="tok-var">nw</span> <span class="tok-kw">in</span> <span class="tok-var">adj</span>[<span class="tok-var">u</span>]:` },
+      { num: 12, html: `            <span class="tok-kw">if</span> <span class="tok-var">v</span> <span class="tok-kw">in</span> <span class="tok-var">visited</span>: <span class="tok-kw">continue</span>` },
+      { num: 13, html: `            <span class="tok-kw">if</span> <span class="tok-var">nw</span> <span class="tok-op">&lt;</span> <span class="tok-var">dist_to</span>.<span class="tok-fn">get</span>(<span class="tok-var">v</span>, <span class="tok-fn">float</span>(<span class="tok-str">'inf'</span>)):` },
+      { num: 14, html: `                <span class="tok-var">dist_to</span>[<span class="tok-var">v</span>], <span class="tok-var">edge_to</span>[<span class="tok-var">v</span>] <span class="tok-op">=</span> <span class="tok-var">nw</span>, <span class="tok-var">u</span>` },
+      { num: 15, html: `                <span class="tok-kw">if</span> <span class="tok-var">pq</span>.<span class="tok-fn">contains</span>(<span class="tok-var">v</span>): <span class="tok-var">pq</span>.<span class="tok-fn">decrease_key</span>(<span class="tok-var">v</span>, <span class="tok-var">nw</span>)` },
+      { num: 16, html: `                <span class="tok-kw">else</span>: <span class="tok-var">pq</span>.<span class="tok-fn">insert</span>(<span class="tok-var">v</span>, <span class="tok-var">nw</span>)` },
+      { num: 17, html: `            <span class="tok-comment"># else: nw ≥ dist_to[v] → bỏ qua, không đẩy trùng</span>` },
+      { num: 18, html: `    <span class="tok-kw">return</span> <span class="tok-var">mst_edges</span>, <span class="tok-var">total_cost</span>` }
     ]
   },
   boruvka: {
@@ -573,6 +602,185 @@ function buildPrimSteps() {
 }
 
 // =====================================================================
+// STEP GENERATOR 2B: EAGER PRIM'S ALGORITHM (INDEXED MIN-HEAP)
+// =====================================================================
+function buildEagerPrimSteps() {
+  const steps = [];
+  const nodes = NETWORK_NODES.map(n => ({ ...n }));
+  const edges = NETWORK_EDGES.map(e => ({ ...e }));
+
+  const adj = {};
+  nodes.forEach(n => adj[n.id] = []);
+  edges.forEach(e => {
+    adj[e.u].push({ v: e.v, w: e.w, edgeId: e.id });
+    adj[e.v].push({ v: e.u, w: e.w, edgeId: e.id });
+  });
+
+  const startNode = 'H01';
+  const visited = new Set();
+  const distTo = { [startNode]: 0.0 };
+  const edgeTo = {};
+  const pqMap = new Map();
+  const mst = [];
+  let totalCost = 0.0;
+  let peakPqSize = 0;
+
+  function pqStack() {
+    return Array.from(pqMap.entries())
+      .sort((a, b) => a[1] - b[1] || a[0].localeCompare(b[0]))
+      .map(([node, w]) => `${node}:${w.toFixed(1)}`);
+  }
+
+  function makeCanvas({ candidateEdge = null, rejectedEdge = null, candidateNode = null, isFinished = false } = {}) {
+    return {
+      nodes: nodes.map(n => {
+        let state = 'normal';
+        if (isFinished) state = 'mst';
+        else if (n.id === startNode && visited.size <= 1) state = 'root';
+        else if (visited.has(n.id)) state = 'mst';
+        else if (n.id === candidateNode) state = 'candidate';
+        return { ...n, state };
+      }),
+      edges: edges.map(edgeItem => {
+        let state = 'normal';
+        if (mst.some(m => m.id === edgeItem.id)) state = 'mst';
+        else if (rejectedEdge && edgeItem.id === rejectedEdge.id) state = 'rejected';
+        else if (candidateEdge && edgeItem.id === candidateEdge.id) state = 'candidate';
+        return { ...edgeItem, state };
+      }),
+      candidateEdge,
+      visitedSet: new Set(visited),
+      ...(isFinished ? { isFinished: true } : {})
+    };
+  }
+
+  // Step 0: Init function
+  steps.push({
+    line: 1,
+    vars: { p: `start = ${startNode}`, turn: 'Khởi tạo IMH', cross: '0.0 km', stack: [] },
+    watch: { 'algorithm': 'Eager Prim (IMH)', 'start': startNode, 'pq.size': '0 (≤ V)', 'total_cost': '0.0 km' },
+    canvas: makeCanvas(),
+    narrative: `Khởi tạo eager_prim_mst(): Khác với Lazy Prim, mỗi đỉnh chưa thăm chỉ tồn tại tối đa 1 bản ghi trong IndexedMinHeap (PQ ≤ V).`
+  });
+
+  // Step 1: pq = IndexedMinHeap(); pq.insert(start, 0.0)
+  pqMap.set(startNode, 0.0);
+  peakPqSize = Math.max(peakPqSize, pqMap.size);
+  steps.push({
+    line: 4,
+    vars: { p: `pq.insert('${startNode}', 0.0)`, turn: 'INSERT ĐỈNH GỐC', cross: '0.0 km', stack: pqStack() },
+    watch: { 'dist_to[H01]': '0.0 km', 'pq.size': `${pqMap.size} (≤ 6)`, 'pos': `{${startNode}: 0}`, 'total_cost': '0.0 km' },
+    canvas: makeCanvas({ candidateNode: startNode }),
+    narrative: `pq.insert('${startNode}', 0.0): Chèn trạm đầu não Long Biên (${startNode}) vào IndexedMinHeap với dist_to[${startNode}] = 0.0.`
+  });
+
+  // Main Eager Prim loop
+  while (pqMap.size > 0) {
+    let bestNode = null;
+    let bestW = Infinity;
+    for (const [node, w] of pqMap.entries()) {
+      if (w < bestW || (w === bestW && (bestNode === null || node < bestNode))) {
+        bestNode = node;
+        bestW = w;
+      }
+    }
+    pqMap.delete(bestNode);
+
+    if (bestNode === startNode) {
+      visited.add(startNode);
+      steps.push({
+        line: 7,
+        vars: { p: `pq.pop() = ('${startNode}', 0.0)`, turn: 'NẠP ĐỈNH GỐC', cross: '0.0 km', stack: pqStack() },
+        watch: { 'popped': `(${startNode}, 0.0)`, 'visited': `{${startNode}}`, 'pq.size': `${pqMap.size}`, 'total_cost': '0.0 km' },
+        canvas: makeCanvas(),
+        narrative: `pq.pop(): Lấy đỉnh gốc ${startNode} ra khỏi IndexedMinHeap và đưa vào tập visited. Bắt đầu mở rộng các cạnh kề từ ${startNode}.`
+      });
+    } else {
+      const e = edgeTo[bestNode];
+      // Pop min vertex from IMH (Line 7)
+      steps.push({
+        line: 7,
+        vars: { p: `pq.pop() = ('${bestNode}', ${bestW.toFixed(1)})`, turn: 'ĐỈNH RẺ NHẤT', cross: `${bestW.toFixed(1)} km`, stack: pqStack() },
+        watch: { 'popped': `(${bestNode}, ${bestW.toFixed(1)} km)`, 'edge_to': `${e.u} ↔ ${e.v}`, 'pq.size': `${pqMap.size}`, 'total_cost': `${totalCost.toFixed(1)} km` },
+        canvas: makeCanvas({ candidateEdge: e, candidateNode: bestNode }),
+        narrative: `pq.pop(): Lấy đỉnh ${bestNode} có dist_to nhỏ nhất (${bestW.toFixed(1)} km qua cạnh ${e.u} ↔ ${e.v}). Vì IMH không chứa bản sao cũ, không cần kiểm tra stale!`
+      });
+
+      // Add node to visited & append edge to MST (Line 10)
+      visited.add(bestNode);
+      mst.push(e);
+      totalCost += bestW;
+
+      steps.push({
+        line: 10,
+        vars: { p: `NẠP (${e.u} ↔ ${e.v})`, turn: 'ACCEPT ✓', cross: `Tổng ${totalCost.toFixed(1)} km`, stack: pqStack() },
+        watch: { 'visited.size': `${visited.size}/6`, 'mst.count': `${mst.length}/5`, 'pq.size': `${pqMap.size}`, 'total_cost': `${totalCost.toFixed(1)} km` },
+        canvas: makeCanvas(),
+        narrative: `mst_edges.append(${e.u}-${e.v}): Kết nạp trạm ${bestNode} vào cây MST (+${bestW.toFixed(1)} km). Tổng chi phí hiện tại: ${totalCost.toFixed(1)} km.`
+      });
+    }
+
+    // Relax outgoing edges from bestNode
+    for (const neighbor of adj[bestNode]) {
+      const { v, w: nw, edgeId } = neighbor;
+      if (visited.has(v)) continue;
+
+      const prevW = Object.prototype.hasOwnProperty.call(distTo, v) ? distTo[v] : Infinity;
+      const prevEdge = edgeTo[v] || null;
+      const curEdge = { id: edgeId, u: bestNode, v, w: nw };
+
+      if (nw < prevW) {
+        const alreadyInPq = pqMap.has(v);
+        distTo[v] = nw;
+        edgeTo[v] = curEdge;
+        pqMap.set(v, nw);
+        peakPqSize = Math.max(peakPqSize, pqMap.size);
+
+        if (alreadyInPq) {
+          // KEY EVENT: pq.decrease_key(v, nw) (Line 15)
+          steps.push({
+            line: 15,
+            vars: { p: `decrease_key('${v}', ${nw.toFixed(1)})`, turn: `CẬP NHẬT ${prevW.toFixed(1)} → ${nw.toFixed(1)}`, cross: `${nw.toFixed(1)} km`, stack: pqStack() },
+            watch: { [`pq.contains(${v})`]: 'True (cập nhật tại chỗ)', [`dist_to[${v}]`]: `${prevW.toFixed(1)} ➔ ${nw.toFixed(1)} km`, [`edge_to[${v}]`]: `${prevEdge.u} ➔ ${bestNode}`, 'pq.size': `${pqMap.size} (≤ 6)` },
+            canvas: makeCanvas({ candidateEdge: curEdge, rejectedEdge: prevEdge, candidateNode: v }),
+            narrative: `pq.decrease_key('${v}', ${nw.toFixed(1)}): Tuyến ${bestNode} ↔ ${v} (${nw.toFixed(1)} km) rẻ hơn tuyến cũ ${prevEdge.u} ↔ ${v} (${prevW.toFixed(1)} km). Cập nhật trực tiếp vị trí ${v} trong IndexedMinHeap O(log V) mà không đẩy trùng!`
+          });
+        } else {
+          // pq.insert(v, nw) (Line 16)
+          steps.push({
+            line: 16,
+            vars: { p: `pq.insert('${v}', ${nw.toFixed(1)})`, turn: 'INSERT ĐỈNH MỚI', cross: `${nw.toFixed(1)} km`, stack: pqStack() },
+            watch: { [`pq.contains(${v})`]: 'False (chèn mới)', [`dist_to[${v}]`]: `${nw.toFixed(1)} km`, [`edge_to[${v}]`]: bestNode, 'pq.size': `${pqMap.size} (≤ 6)` },
+            canvas: makeCanvas({ candidateEdge: curEdge, candidateNode: v }),
+            narrative: `pq.insert('${v}', ${nw.toFixed(1)}): Trạm ${v} lần đầu chạm lát cắt qua tuyến ${bestNode} ↔ ${v} (${nw.toFixed(1)} km) ⇒ chèn vào IndexedMinHeap.`
+          });
+        }
+      } else {
+        // KEY EVENT: nw >= dist_to[v] -> skip without pushing duplicate (Line 17)
+        steps.push({
+          line: 17,
+          vars: { p: `${bestNode} ↔ ${v} (${nw.toFixed(1)} ≥ ${prevW.toFixed(1)})`, turn: 'BỎ QUA ✗ (KHÔNG PUSH)', cross: `${nw.toFixed(1)} km`, stack: pqStack() },
+          watch: { 'check': `${nw.toFixed(1)} < ${prevW.toFixed(1)} → False`, [`giữ_nguyên`]: `${prevEdge.u} ↔ ${v} (${prevW.toFixed(1)} km)`, 'pq.size': `${pqMap.size} (không phình)`, 'total_cost': `${totalCost.toFixed(1)} km` },
+          canvas: makeCanvas({ rejectedEdge: curEdge, candidateNode: v }),
+          narrative: `Bỏ qua tuyến ${bestNode} ↔ ${v} (${nw.toFixed(1)} km): Vì ${nw.toFixed(1)} ≥ dist_to[${v}] (${prevW.toFixed(1)} km từ ${prevEdge.u}), Eager Prim bỏ qua ngay và không đẩy bản sao rác vào Heap như Lazy Prim!`
+        });
+      }
+    }
+  }
+
+  // Final step: return MST (Line 18)
+  steps.push({
+    line: 18,
+    vars: { p: 'HOÀN THÀNH', turn: 'CÂY LIÊN THÔNG', cross: `Tổng ${totalCost.toFixed(1)} km`, stack: [] },
+    watch: { 'status': 'MST hoàn chỉnh', 'mst.count': `${mst.length}/5`, 'peak_pq_size': `${peakPqSize} (≤ V=6)`, 'total_cost': `${totalCost.toFixed(1)} km` },
+    canvas: makeCanvas({ isFinished: true }),
+    narrative: `return mst_edges, total_cost: Eager Prim hoàn tất 5 tuyến MST với tổng chi phí ${totalCost.toFixed(1)} km; kích thước IndexedMinHeap tối đa chỉ ${peakPqSize} đỉnh (≤ V) và không có phần tử rác!`
+  });
+
+  return { steps, nodes, edges };
+}
+
+// =====================================================================
 // STEP GENERATOR 3: BORŮVKA'S ALGORITHM (PARALLEL REDUCTION)
 // =====================================================================
 function buildBoruvkaSteps() {
@@ -608,7 +816,7 @@ function buildBoruvkaSteps() {
   steps.push({
     line: 4,
     vars: { p: 'components = 6', turn: '6 Cụm riêng rẽ', cross: '0.0 km', stack: ['Cụm 1..6'] },
-    watch: { 'num_components': '6', 'rounds_max': '≤ ⌈log₂ 6⌉ = 3', 'mst.count': '0/5' },
+    watch: { 'num_components': '6', 'rounds_max': '≤ ⌊log₂ 6⌋ = 2', 'mst.count': '0/5' },
     canvas: {
       nodes: nodes.map(n => ({ ...n, state: 'normal' })),
       edges: edges.map(e => ({ ...e, state: 'normal' })),
@@ -616,7 +824,7 @@ function buildBoruvkaSteps() {
       cheapestEdges: [],
       clusterRoots: { ...parent }
     },
-    narrative: `Khởi tạo 6 thành phần liên thông độc lập. Số vòng tối đa không quá ⌈log₂ 6⌉ = 3 vòng.`
+    narrative: `Khởi tạo 6 thành phần liên thông độc lập. Số vòng tối đa không quá ⌊log₂ 6⌋ = 2 vòng.`
   });
 
   // ===================== ROUND 1 =====================
@@ -724,7 +932,7 @@ function buildBoruvkaSteps() {
       cheapestEdges: round2Cheapest,
       clusterRoots: { ...parent }
     },
-    narrative: `Cả hai cụm đều chọn tuyến W01 ↔ W02 (7.2 km) vì rẻ hơn tuyến W03 ↔ D01 (12.0 km) và H01 ↔ W02 (14.5 km).`
+    narrative: `Sau Vòng 1 còn 2 cụm: Cụm A {W01, D01} và Cụm B {H01, D02, W02, W03}. Cạnh nội cụm H01 ↔ W02 (14.5 km) bị bỏ qua ngay tại điều kiện find(u) != find(v). Giữa các cầu nối hai cụm, cả hai đều chọn tuyến W01 ↔ W02 (7.2 km) vì nhẹ hơn tuyến W03 ↔ D01 (12.0 km).`
   });
 
   // Union round 2
@@ -895,6 +1103,11 @@ function switchAlgorithm(algoId) {
     if (varTurnName) varTurnName.textContent = 'kiểm_tra_cut';
     if (varCrossName) varCrossName.textContent = 'trọng_số';
     if (stackLabel) stackLabel.textContent = 'ĐÃ THĂM (VISITED):';
+  } else if (algoId === 'eager_prim') {
+    if (varPName) varPName.textContent = 'đỉnh / cạnh';
+    if (varTurnName) varTurnName.textContent = 'thao_tác_imh';
+    if (varCrossName) varCrossName.textContent = 'trọng_số';
+    if (stackLabel) stackLabel.textContent = 'HÀNG ĐỢI IMH (PQ):';
   } else if (algoId === 'boruvka') {
     if (varPName) varPName.textContent = 'vòng_lặp';
     if (varTurnName) varTurnName.textContent = 'song_song';
@@ -908,6 +1121,9 @@ function switchAlgorithm(algoId) {
     vizState.steps = res.steps;
   } else if (algoId === 'prim') {
     const res = buildPrimSteps();
+    vizState.steps = res.steps;
+  } else if (algoId === 'eager_prim') {
+    const res = buildEagerPrimSteps();
     vizState.steps = res.steps;
   } else if (algoId === 'boruvka') {
     const res = buildBoruvkaSteps();
@@ -1012,6 +1228,7 @@ function renderCurrentStep() {
   if (stackLabelEl) {
     if (vizState.currentAlgo === 'kruskal') stackLabelEl.textContent = 'TẬP CẠNH MST:';
     else if (vizState.currentAlgo === 'prim') stackLabelEl.textContent = 'ĐÃ THĂM (VISITED):';
+    else if (vizState.currentAlgo === 'eager_prim') stackLabelEl.textContent = 'HÀNG ĐỢI IMH (PQ):';
     else stackLabelEl.textContent = 'CẠNH RẺ NHẤT:';
   }
 

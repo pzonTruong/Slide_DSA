@@ -45,8 +45,9 @@ function initPresentation() {
   try { initThemeToggle(); } catch (e) { console.error('initThemeToggle error:', e); }
   try { initSimulator(); } catch (e) { console.error('initSimulator error:', e); }
   try { initCodeTabs(); } catch (e) { console.error('initCodeTabs error:', e); }
+  try { initPrimHeapCodeTabs(); } catch (e) { console.error('initPrimHeapCodeTabs error:', e); }
   try { initMatrixFilters(); } catch (e) { console.error('initMatrixFilters error:', e); }
-  try { initSpeedBenchmarkChart(); } catch (e) { console.error('initSpeedBenchmarkChart error:', e); }
+  try { initStaticBenchmarkTabs(); } catch (e) { console.error('initStaticBenchmarkTabs error:', e); }
   try { initLeetCodeTabs(); } catch (e) { console.error('initLeetCodeTabs error:', e); }
   try { initLeetCodeComparisonFilters(); } catch (e) { console.error('initLeetCodeComparisonFilters error:', e); }
 }
@@ -90,8 +91,6 @@ function updateSlideView() {
   // Refresh interactive slide canvases upon entering
   if (state.currentSlide === 9 && typeof renderCurrentStep === 'function') {
     try { renderCurrentStep(); } catch (e) {}
-  } else if (state.currentSlide === 10 && typeof renderBenchmarkChart === 'function') {
-    try { renderBenchmarkChart(); } catch (e) {}
   }
 }
 
@@ -309,13 +308,6 @@ function applyTheme(theme) {
     }
   } catch (e) {}
 
-  // Refresh Speed Benchmark Chart if initialized
-  try {
-    if (typeof renderBenchmarkChart === 'function') {
-      renderBenchmarkChart();
-    }
-  } catch (e) {}
-
   // Refresh LeetCode 1584 Visualizer SVG if initialized
   try {
     if (typeof window.renderLeetCodeStep === 'function') {
@@ -416,6 +408,76 @@ mst_edges = []
 }
 
 /* =====================================================================
+   CODE TABS ON SLIDE 06 (LAZY MINHEAP VS EAGER INDEXEDMINHEAP)
+   ===================================================================== */
+function initPrimHeapCodeTabs() {
+  const tabLazyLoop = document.getElementById('tabLazyPrimLoop');
+  const tabMinHeap = document.getElementById('tabMinHeapClass');
+  const lazySnippet = document.getElementById('lazyPrimCodeSnippet');
+
+  if (tabLazyLoop && tabMinHeap && lazySnippet) {
+    const codeLazyLoop = `<span class="code-keyword">for</span> weight, to_node <span class="code-keyword">in</span> adj[u]:
+    <span class="code-keyword">if</span> to_node <span class="code-keyword">not in</span> visited:
+        pq.push((weight, to_node, u)) <span class="code-comment"># Lưu O(E) cạnh</span>`;
+
+    const codeMinHeap = `<span class="code-keyword">class</span> <span class="code-func">MinHeap</span>:  <span class="code-comment"># algorithms/min_heap.py</span>
+    <span class="code-keyword">def</span> <span class="code-func">__init__</span>(self): self.heap = []  <span class="code-comment"># Chỉ lưu mảng heap</span>
+    <span class="code-keyword">def</span> <span class="code-func">push</span>(self, val):
+        self.heap.append(val); self._sift_up(len(self.heap) - 1)
+    <span class="code-keyword">def</span> <span class="code-func">_sift_up</span>(self, i):  <span class="code-comment"># O(log E)</span>
+        p = (i - 1) // 2
+        <span class="code-keyword">while</span> i &gt; 0 <span class="code-keyword">and</span> self.heap[i] &lt; self.heap[p]:
+            self.heap[i], self.heap[p] = self.heap[p], self.heap[i]
+            i, p = p, (p - 1) // 2`;
+
+    tabLazyLoop.addEventListener('click', () => {
+      tabLazyLoop.classList.add('active');
+      tabMinHeap.classList.remove('active');
+      lazySnippet.innerHTML = codeLazyLoop;
+    });
+
+    tabMinHeap.addEventListener('click', () => {
+      tabMinHeap.classList.add('active');
+      tabLazyLoop.classList.remove('active');
+      lazySnippet.innerHTML = codeMinHeap;
+    });
+  }
+
+  const tabEagerLoop = document.getElementById('tabEagerPrimLoop');
+  const tabIndexedHeap = document.getElementById('tabIndexedHeapClass');
+  const eagerSnippet = document.getElementById('eagerPrimCodeSnippet');
+
+  if (tabEagerLoop && tabIndexedHeap && eagerSnippet) {
+    const codeEagerLoop = `<span class="code-keyword">if</span> weight &lt; dist_to[v]:
+    dist_to[v] = weight
+    <span class="code-keyword">if</span> pq.contains(v): pq.decrease_key(v, weight)
+    <span class="code-keyword">else</span>: pq.insert(v, weight)  <span class="code-comment"># PQ tối đa O(V) đỉnh</span>`;
+
+    const codeIndexedHeap = `<span class="code-keyword">class</span> <span class="code-func">IndexedMinHeap</span>:  <span class="code-comment"># algorithms/indexed_min_heap.py</span>
+    <span class="code-keyword">def</span> <span class="code-func">__init__</span>(self): self.heap, self.pos = [], {}  <span class="code-comment"># {node: idx}</span>
+    <span class="code-keyword">def</span> <span class="code-func">_swap</span>(self, i, j):  <span class="code-comment"># Đồng bộ 2 chiều pos</span>
+        self.heap[i], self.heap[j] = self.heap[j], self.heap[i]
+        self.pos[self.heap[i][1]], self.pos[self.heap[j][1]] = i, j
+    <span class="code-keyword">def</span> <span class="code-func">decrease_key</span>(self, node, new_w):  <span class="code-comment"># O(log V)</span>
+        idx = self.pos[node]
+        <span class="code-keyword">if</span> new_w &lt; self.heap[idx][0]:
+            self.heap[idx] = (new_w, node); self._sift_up(idx)`;
+
+    tabEagerLoop.addEventListener('click', () => {
+      tabEagerLoop.classList.add('active');
+      tabIndexedHeap.classList.remove('active');
+      eagerSnippet.innerHTML = codeEagerLoop;
+    });
+
+    tabIndexedHeap.addEventListener('click', () => {
+      tabIndexedHeap.classList.add('active');
+      tabEagerLoop.classList.remove('active');
+      eagerSnippet.innerHTML = codeIndexedHeap;
+    });
+  }
+}
+
+/* =====================================================================
    INTERACTIVE MATRIX FILTERS ON SLIDE 08
    ===================================================================== */
 function initMatrixFilters() {
@@ -457,537 +519,62 @@ function initMatrixFilters() {
       } else if (filter === 'dense') {
         if (rowDense) rowDense.style.backgroundColor = 'rgba(59, 130, 246, 0.08)';
         colPrim.forEach(cell => cell.style.backgroundColor = 'rgba(59, 130, 246, 0.06)');
-        if (tipEl) tipEl.textContent = 'Khuyên dùng Eager Prim: Bộ nhớ O(V) siêu tối ưu, không cần sort O(V²) cạnh như Kruskal.';
+        if (tipEl) tipEl.textContent = 'Khuyên dùng Eager Prim: Hàng đợi ưu tiên O(V) (tổng O(V + E) kèm danh sách kề), không cần sort O(V²) cạnh như Kruskal.';
       } else if (filter === 'parallel') {
         if (rowParallel) rowParallel.style.backgroundColor = 'rgba(168, 85, 247, 0.08)';
         colBoruvka.forEach(cell => cell.style.backgroundColor = 'rgba(168, 85, 247, 0.06)');
-        if (tipEl) tipEl.textContent = 'Khuyên dùng Borůvka: Các cụm độc lập tìm cạnh nhẹ nhất song song, giảm 50% cụm mỗi vòng (≤ ⌈log₂ V⌉ vòng).';
+        if (tipEl) tipEl.textContent = 'Khuyên dùng Borůvka: Các cụm độc lập tìm cạnh nhẹ nhất song song, giảm ≥50% cụm mỗi vòng (≤ ⌊log₂ V⌋ vòng, V ≥ 2).';
       }
     });
   });
 }
 
 /* =====================================================================
-   SLIDE 10: ALGORITHM SPEED BENCHMARK CHART (KRUSKAL VS PRIM VS BORUVKA)
+   SLIDE 10: STATIC OFFLINE BENCHMARK IMAGE SWITCHER (CPYTHON 3.14.4)
    ===================================================================== */
-const benchState = {
-  mode: 'sparse', // 'sparse' | 'dense'
-  isLiveMeasured: false,
-  data: {
-    sparse: [
-      { V: 200, E: 500, kruskal: 0.42, prim: 0.58, boruvka: 0.85 },
-      { V: 500, E: 1250, kruskal: 1.18, prim: 1.56, boruvka: 2.34 },
-      { V: 1000, E: 2500, kruskal: 2.65, prim: 3.42, boruvka: 5.10 },
-      { V: 1500, E: 3750, kruskal: 4.35, prim: 5.68, boruvka: 8.45 },
-      { V: 2500, E: 6250, kruskal: 8.10, prim: 10.45, boruvka: 15.80 }
-    ],
-    dense: [
-      { V: 100, E: 2475, kruskal: 1.45, prim: 0.82, boruvka: 1.25 },
-      { V: 200, E: 9950, kruskal: 6.90, prim: 2.85, boruvka: 4.60 },
-      { V: 350, E: 30537, kruskal: 24.80, prim: 7.40, boruvka: 12.10 },
-      { V: 500, E: 62375, kruskal: 54.60, prim: 14.20, boruvka: 23.80 },
-      { V: 700, E: 122325, kruskal: 118.40, prim: 26.50, boruvka: 45.20 }
-    ]
-  }
-};
+function initStaticBenchmarkTabs() {
+  const sparseBtn = document.getElementById('benchStaticSparse');
+  const denseBtn = document.getElementById('benchStaticDense');
+  const imgEl = document.getElementById('benchStaticImg');
+  const insightSparse = document.getElementById('benchInsightSparse');
+  const insightDense = document.getElementById('benchInsightDense');
+  if (!sparseBtn || !denseBtn || !imgEl) return;
 
-function generateBenchGraph(V, densityMode) {
-  const edges = [];
-  const adj = Array.from({ length: V }, () => []);
-  const addEdge = (u, v, w) => {
-    edges.push([u, v, w]);
-    adj[u].push(v, w);
-    adj[v].push(u, w);
+  const MODES = {
+    sparse: {
+      src: 'outputs/bench_sparse.svg',
+      alt: 'Biểu đồ thời gian thực thi MST trên Đồ thị Thưa E = 2.5·V (CPython 3.14.4, Median & IQR, n = 15)'
+    },
+    dense: {
+      src: 'outputs/bench_dense.svg',
+      alt: 'Biểu đồ thời gian thực thi MST trên Đồ thị Dày mật độ 50% E ≈ 0.25·V² (CPython 3.14.4, Median & IQR, n = 15)'
+    }
   };
 
-  // Guaranteed connected spanning backbone
-  for (let i = 1; i < V; i++) {
-    const parent = Math.floor(Math.random() * i);
-    const w = 1 + Math.random() * 100;
-    addEdge(parent, i, w);
-  }
+  const selectMode = (mode) => {
+    const cfg = MODES[mode] || MODES.sparse;
+    const isSparse = mode === 'sparse';
 
-  const targetE = densityMode === 'sparse'
-    ? Math.floor(V * 2.5)
-    : Math.floor((V * (V - 1)) * 0.25);
+    imgEl.src = cfg.src;
+    imgEl.alt = cfg.alt;
 
-  while (edges.length < targetE) {
-    const u = Math.floor(Math.random() * V);
-    const v = Math.floor(Math.random() * V);
-    if (u !== v) {
-      addEdge(u, v, 1 + Math.random() * 100);
-    }
-  }
-  return { V, edges, adj };
-}
+    sparseBtn.classList.toggle('active', isSparse);
+    sparseBtn.setAttribute('aria-pressed', String(isSparse));
+    denseBtn.classList.toggle('active', !isSparse);
+    denseBtn.setAttribute('aria-pressed', String(!isSparse));
 
-function runBenchKruskal(V, edges) {
-  const sorted = edges.slice().sort((a, b) => a[2] - b[2]);
-  const parent = new Int32Array(V);
-  const rank = new Uint8Array(V);
-  for (let i = 0; i < V; i++) parent[i] = i;
-
-  const find = (x) => {
-    let root = x;
-    while (parent[root] !== root) root = parent[root];
-    let curr = x;
-    while (curr !== root) {
-      const nxt = parent[curr];
-      parent[curr] = root;
-      curr = nxt;
-    }
-    return root;
+    if (insightSparse) insightSparse.classList.toggle('active-insight', isSparse);
+    if (insightDense) insightDense.classList.toggle('active-insight', !isSparse);
   };
 
-  let total = 0;
-  let picked = 0;
-  for (let i = 0; i < sorted.length; i++) {
-    const e = sorted[i];
-    const ru = find(e[0]);
-    const rv = find(e[1]);
-    if (ru !== rv) {
-      if (rank[ru] < rank[rv]) parent[ru] = rv;
-      else if (rank[ru] > rank[rv]) parent[rv] = ru;
-      else { parent[rv] = ru; rank[ru]++; }
-      total += e[2];
-      picked++;
-      if (picked === V - 1) break;
-    }
-  }
-  return total;
-}
-
-function runBenchPrim(V, adj) {
-  const visited = new Uint8Array(V);
-  // Flat binary min-heap: heapW[], heapNode[]
-  const heapW = [];
-  const heapN = [];
-
-  const push = (w, node) => {
-    let idx = heapW.length;
-    heapW.push(w);
-    heapN.push(node);
-    while (idx > 0) {
-      const p = (idx - 1) >> 1;
-      if (heapW[p] <= w) break;
-      heapW[idx] = heapW[p];
-      heapN[idx] = heapN[p];
-      idx = p;
-    }
-    heapW[idx] = w;
-    heapN[idx] = node;
-  };
-
-  const pop = () => {
-    const topW = heapW[0];
-    const topN = heapN[0];
-    const lastW = heapW.pop();
-    const lastN = heapN.pop();
-    if (heapW.length > 0) {
-      let idx = 0;
-      const len = heapW.length;
-      while (true) {
-        let smallest = idx;
-        const l = (idx << 1) + 1;
-        const r = l + 1;
-        if (l < len && heapW[l] < lastW) smallest = l;
-        if (r < len && heapW[r] < (smallest === idx ? lastW : heapW[smallest])) smallest = r;
-        if (smallest === idx) break;
-        heapW[idx] = heapW[smallest];
-        heapN[idx] = heapN[smallest];
-        idx = smallest;
-      }
-      heapW[idx] = lastW;
-      heapN[idx] = lastN;
-    }
-    return [topW, topN];
-  };
-
-  push(0, 0);
-  let total = 0;
-  let count = 0;
-
-  while (heapW.length > 0 && count < V) {
-    const [w, u] = pop();
-    if (visited[u]) continue;
-    visited[u] = 1;
-    total += w;
-    count++;
-    const list = adj[u];
-    for (let i = 0; i < list.length; i += 2) {
-      const v = list[i];
-      if (!visited[v]) {
-        push(list[i + 1], v);
-      }
-    }
-  }
-  return total;
-}
-
-function runBenchBoruvka(V, edges) {
-  const parent = new Int32Array(V);
-  const rank = new Uint8Array(V);
-  for (let i = 0; i < V; i++) parent[i] = i;
-
-  const find = (x) => {
-    let root = x;
-    while (parent[root] !== root) root = parent[root];
-    let curr = x;
-    while (curr !== root) {
-      const nxt = parent[curr];
-      parent[curr] = root;
-      curr = nxt;
-    }
-    return root;
-  };
-
-  let components = V;
-  let total = 0;
-  const cheapestIdx = new Int32Array(V);
-
-  while (components > 1) {
-    cheapestIdx.fill(-1);
-    for (let i = 0; i < edges.length; i++) {
-      const e = edges[i];
-      const ru = find(e[0]);
-      const rv = find(e[1]);
-      if (ru === rv) continue;
-      if (cheapestIdx[ru] === -1 || edges[cheapestIdx[ru]][2] > e[2]) cheapestIdx[ru] = i;
-      if (cheapestIdx[rv] === -1 || edges[cheapestIdx[rv]][2] > e[2]) cheapestIdx[rv] = i;
-    }
-
-    let merged = false;
-    for (let v = 0; v < V; v++) {
-      const idx = cheapestIdx[v];
-      if (idx === -1) continue;
-      const e = edges[idx];
-      const ru = find(e[0]);
-      const rv = find(e[1]);
-      if (ru !== rv) {
-        if (rank[ru] < rank[rv]) parent[ru] = rv;
-        else if (rank[ru] > rank[rv]) parent[rv] = ru;
-        else { parent[rv] = ru; rank[ru]++; }
-        total += e[2];
-        components--;
-        merged = true;
-      }
-    }
-    if (!merged) break;
-  }
-  return total;
-}
-
-function executeLiveBenchmark() {
-  const btn = document.getElementById('benchLiveRunBtn');
-  const statusEl = document.getElementById('benchStatusBadge');
-  if (btn) {
-    btn.disabled = true;
-    btn.textContent = 'Đang đo...';
-  }
-
-  setTimeout(() => {
-    const mode = benchState.mode;
-    const scales = mode === 'sparse' ? [200, 500, 1000, 1500, 2500] : [100, 200, 350, 500, 700];
-    const measured = [];
-    let allMatched = true;
-
-    scales.forEach(V => {
-      const { edges, adj } = generateBenchGraph(V, mode);
-      const reps = V <= 350 ? 4 : 2;
-
-      const t0 = performance.now();
-      let wK = 0;
-      for (let r = 0; r < reps; r++) wK = runBenchKruskal(V, edges);
-      const tK = Math.max(0.05, Number(((performance.now() - t0) / reps).toFixed(2)));
-
-      const t1 = performance.now();
-      let wP = 0;
-      for (let r = 0; r < reps; r++) wP = runBenchPrim(V, adj);
-      const tP = Math.max(0.05, Number(((performance.now() - t1) / reps).toFixed(2)));
-
-      const t2 = performance.now();
-      let wB = 0;
-      for (let r = 0; r < reps; r++) wB = runBenchBoruvka(V, edges);
-      const tB = Math.max(0.05, Number(((performance.now() - t2) / reps).toFixed(2)));
-
-      if (Math.abs(wK - wP) > 1e-3 || Math.abs(wK - wB) > 1e-3) {
-        allMatched = false;
-      }
-
-      measured.push({ V, E: edges.length, kruskal: tK, prim: tP, boruvka: tB });
-    });
-
-    benchState.data[mode] = measured;
-    benchState.isLiveMeasured = true;
-
-    if (statusEl) {
-      statusEl.textContent = allMatched
-        ? '✓ Đã đo Live (JS) · MST Khớp 100%'
-        : '✓ Đã đo Live trên trình duyệt';
-    }
-    if (btn) {
-      btn.disabled = false;
-      btn.textContent = 'Chạy Đo Thực Tế (Live)';
-    }
-
-    renderBenchmarkChart();
-  }, 30);
-}
-
-function renderBenchmarkChart() {
-  const svg = document.getElementById('benchChartSvg');
-  if (!svg) return;
-
-  const series = benchState.data[benchState.mode] || [];
-  if (!series.length) return;
-
-  const isLight = document.documentElement.getAttribute('data-theme') === 'light';
-  const gridColor = isLight ? 'rgba(148, 163, 184, 0.35)' : 'rgba(255, 255, 255, 0.08)';
-  const axisColor = isLight ? '#64748b' : '#94a3b8';
-  const labelColor = isLight ? '#334155' : '#cbd5e1';
-
-  const W = 680;
-  const H = 310;
-  const padL = 62;
-  const padR = 26;
-  const padT = 22;
-  const padB = 46;
-  const plotW = W - padL - padR;
-  const plotH = H - padT - padB;
-
-  const maxVal = Math.max(
-    1,
-    ...series.map(d => Math.max(d.kruskal, d.prim, d.boruvka))
-  ) * 1.15;
-
-  svg.innerHTML = '';
-
-  const ns = 'http://www.w3.org/2000/svg';
-  const createEl = (tag, attrs) => {
-    const el = document.createElementNS(ns, tag);
-    Object.keys(attrs).forEach(k => el.setAttribute(k, String(attrs[k])));
-    return el;
-  };
-
-  // Horizontal Gridlines & Y Ticks
-  const yTicks = 5;
-  for (let i = 0; i <= yTicks; i++) {
-    const frac = i / yTicks;
-    const val = maxVal * frac;
-    const y = padT + plotH - frac * plotH;
-
-    svg.appendChild(createEl('line', {
-      x1: padL, y1: y, x2: W - padR, y2: y,
-      stroke: gridColor,
-      'stroke-dasharray': i === 0 ? 'none' : '4 4',
-      'stroke-width': i === 0 ? '1.5' : '1'
-    }));
-
-    const txt = createEl('text', {
-      x: padL - 10, y: y + 4,
-      'text-anchor': 'end',
-      fill: axisColor,
-      'font-family': 'JetBrains Mono',
-      'font-size': '11'
-    });
-    txt.textContent = val >= 10 ? val.toFixed(0) : val.toFixed(1);
-    svg.appendChild(txt);
-  }
-
-  // Y Axis Unit Label
-  const yUnit = createEl('text', {
-    x: 16, y: padT + plotH / 2,
-    fill: axisColor,
-    'font-family': 'JetBrains Mono',
-    'font-size': '11',
-    transform: `rotate(-90, 16, ${padT + plotH / 2})`,
-    'text-anchor': 'middle'
-  });
-  yUnit.textContent = 'Thời gian (ms)';
-  svg.appendChild(yUnit);
-
-  // X Axis Positions & Labels
-  const xPos = (idx) => {
-    if (series.length === 1) return padL + plotW / 2;
-    return padL + (idx / (series.length - 1)) * plotW;
-  };
-  const yPos = (val) => padT + plotH - (val / maxVal) * plotH;
-
-  series.forEach((d, idx) => {
-    const x = xPos(idx);
-    svg.appendChild(createEl('line', {
-      x1: x, y1: padT, x2: x, y2: padT + plotH,
-      stroke: gridColor, 'stroke-dasharray': '3 3', 'stroke-width': '1'
-    }));
-
-    const lbl = createEl('text', {
-      x, y: padT + plotH + 20,
-      'text-anchor': 'middle',
-      fill: labelColor,
-      'font-family': 'JetBrains Mono',
-      'font-size': '11',
-      'font-weight': '600'
-    });
-    lbl.textContent = `V=${d.V}`;
-    svg.appendChild(lbl);
-
-    const sub = createEl('text', {
-      x, y: padT + plotH + 34,
-      'text-anchor': 'middle',
-      fill: axisColor,
-      'font-family': 'JetBrains Mono',
-      'font-size': '9.5'
-    });
-    sub.textContent = `(E≈${d.E >= 1000 ? (d.E / 1000).toFixed(1) + 'k' : d.E})`;
-    svg.appendChild(sub);
-  });
-
-  // Draw Polylines for the 3 Algorithms
-  const algos = [
-    { key: 'boruvka', label: 'Borůvka (Song song)', color: '#f59e0b' },
-    { key: 'prim', label: 'Prim (Min-Heap)', color: '#3b82f6' },
-    { key: 'kruskal', label: 'Kruskal (DSU)', color: '#10b981' }
-  ];
-
-  algos.forEach(a => {
-    const pts = series.map((d, i) => `${xPos(i).toFixed(1)},${yPos(d[a.key]).toFixed(1)}`).join(' ');
-    svg.appendChild(createEl('polyline', {
-      points: pts,
-      fill: 'none',
-      stroke: a.color,
-      'stroke-width': '3.2',
-      'stroke-linecap': 'round',
-      'stroke-linejoin': 'round'
-    }));
-
-    series.forEach((d, i) => {
-      const cx = xPos(i);
-      const cy = yPos(d[a.key]);
-      svg.appendChild(createEl('circle', {
-        cx, cy, r: '5.5',
-        fill: isLight ? '#ffffff' : '#0f172a',
-        stroke: a.color,
-        'stroke-width': '2.8'
-      }));
-    });
-  });
-
-  // Hover Vertical Columns for Interactive Tooltip
-  const tooltip = document.getElementById('benchTooltip');
-  const svgWrap = document.getElementById('benchSvgWrap');
-  const guideLine = createEl('line', {
-    x1: -100, y1: padT, x2: -100, y2: padT + plotH,
-    stroke: isLight ? '#2563eb' : '#38bdf8',
-    'stroke-width': '1.5',
-    'stroke-dasharray': '4 3',
-    opacity: '0'
-  });
-  svg.appendChild(guideLine);
-
-  const colW = plotW / Math.max(1, series.length);
-  series.forEach((d, idx) => {
-    const x = xPos(idx);
-    const hitRect = createEl('rect', {
-      x: Math.max(padL, x - colW / 2),
-      y: padT,
-      width: colW,
-      height: plotH,
-      fill: 'transparent',
-      style: 'cursor: crosshair;'
-    });
-
-    hitRect.addEventListener('mouseenter', () => {
-      guideLine.setAttribute('x1', String(x));
-      guideLine.setAttribute('x2', String(x));
-      guideLine.setAttribute('opacity', '0.85');
-      if (tooltip && svgWrap) {
-        const bestVal = Math.min(d.kruskal, d.prim, d.boruvka);
-        const winner = bestVal === d.kruskal ? 'Kruskal' : (bestVal === d.prim ? 'Prim' : 'Borůvka');
-        tooltip.innerHTML = `
-          <div style="font-weight:700; margin-bottom:4px; border-bottom:1px solid rgba(148,163,184,0.3); padding-bottom:3px;">
-            V = ${d.V} đỉnh · E = ${d.E.toLocaleString()} cạnh
-          </div>
-          <div style="color:#10b981;">● Kruskal : <strong>${d.kruskal.toFixed(2)} ms</strong></div>
-          <div style="color:#3b82f6;">● Prim    : <strong>${d.prim.toFixed(2)} ms</strong></div>
-          <div style="color:#f59e0b;">● Borůvka : <strong>${d.boruvka.toFixed(2)} ms</strong></div>
-          <div style="margin-top:4px; font-size:0.72rem; opacity:0.9;">Nhanh nhất: <strong>${winner}</strong></div>
-        `;
-        const rect = svgWrap.getBoundingClientRect();
-        const px = (x / W) * (rect.width || W);
-        const left = px > (rect.width * 0.62) ? px - 185 : px + 14;
-        tooltip.style.left = `${Math.max(8, left)}px`;
-        tooltip.style.top = `16px`;
-        tooltip.classList.add('show');
-      }
-    });
-
-    hitRect.addEventListener('mouseleave', () => {
-      guideLine.setAttribute('opacity', '0');
-      if (tooltip) tooltip.classList.remove('show');
-    });
-
-    svg.appendChild(hitRect);
-  });
-
-  // Update Right Sidebar Comparison Bars (Peak Scale V)
-  const last = series[series.length - 1];
-  const peakMax = Math.max(0.01, last.kruskal, last.prim, last.boruvka);
-  const barK = document.getElementById('benchBarKruskal');
-  const barP = document.getElementById('benchBarPrim');
-  const barB = document.getElementById('benchBarBoruvka');
-  const valK = document.getElementById('benchValKruskal');
-  const valP = document.getElementById('benchValPrim');
-  const valB = document.getElementById('benchValBoruvka');
-  const peakTitle = document.getElementById('benchPeakTitle');
-  const chartTitle = document.getElementById('benchChartTitle');
-
-  if (chartTitle) {
-    chartTitle.textContent = benchState.mode === 'sparse'
-      ? 'Đồ Thị Thưa (E ≈ 2.5·V): Thời gian thực thi (ms)'
-      : 'Đồ Thị Dày (E ≈ 0.25·V²): Thời gian thực thi (ms)';
-  }
-  if (peakTitle) {
-    peakTitle.textContent = `MỐC LỚN NHẤT (V = ${last.V}, E = ${last.E.toLocaleString()})`;
-  }
-  if (barK) barK.style.width = `${Math.max(8, (last.kruskal / peakMax) * 100)}%`;
-  if (barP) barP.style.width = `${Math.max(8, (last.prim / peakMax) * 100)}%`;
-  if (barB) barB.style.width = `${Math.max(8, (last.boruvka / peakMax) * 100)}%`;
-  if (valK) valK.textContent = `${last.kruskal.toFixed(2)} ms`;
-  if (valP) valP.textContent = `${last.prim.toFixed(2)} ms`;
-  if (valB) valB.textContent = `${last.boruvka.toFixed(2)} ms`;
-}
-
-function initSpeedBenchmarkChart() {
-  const sparseBtn = document.getElementById('benchModeSparse');
-  const denseBtn = document.getElementById('benchModeDense');
-  const liveBtn = document.getElementById('benchLiveRunBtn');
-
-  const switchMode = (mode) => {
-    benchState.mode = mode;
-    if (sparseBtn) sparseBtn.classList.toggle('active', mode === 'sparse');
-    if (denseBtn) denseBtn.classList.toggle('active', mode === 'dense');
-    renderBenchmarkChart();
-  };
-
-  if (sparseBtn && !sparseBtn.dataset.bound) {
+  if (!sparseBtn.dataset.bound) {
     sparseBtn.dataset.bound = '1';
-    sparseBtn.addEventListener('click', () => switchMode('sparse'));
+    sparseBtn.addEventListener('click', () => selectMode('sparse'));
   }
-  if (denseBtn && !denseBtn.dataset.bound) {
+  if (!denseBtn.dataset.bound) {
     denseBtn.dataset.bound = '1';
-    denseBtn.addEventListener('click', () => switchMode('dense'));
+    denseBtn.addEventListener('click', () => selectMode('dense'));
   }
-  if (liveBtn && !liveBtn.dataset.bound) {
-    liveBtn.dataset.bound = '1';
-    liveBtn.addEventListener('click', executeLiveBenchmark);
-  }
-
-  renderBenchmarkChart();
-}
-
-if (typeof window !== 'undefined') {
-  window.renderBenchmarkChart = renderBenchmarkChart;
-  window.executeLiveBenchmark = executeLiveBenchmark;
 }
 
 /* =====================================================================
@@ -1165,7 +752,7 @@ function initLeetCodeTabs() {
         { line: 5, op: 'Khởi tạo 5 cụm rời rạc', cost: 0, mst: [], activeEdge: null, rejectedEdge: null, visited: [], activeNode: null, w1: 'num_components = 5', w2: 'cụm: {0}, {1}, {2}, {3}, {4}', text: 'Mỗi điểm là 1 thành phần liên thông độc lập (num_components = 5).' },
         { line: 12, op: 'Pha 1: Tìm cạnh rẻ nhất', cost: 0, mst: [], activeEdge: [1, 3, 3], rejectedEdge: null, visited: [], activeNode: null, w1: 'cheapest = [0-1(4), 1-3(3), 1-2(9), 1-3(3), 3-4(4)]', w2: 'Song song cho 5 cụm', text: 'Quét edges: mỗi cụm tự tìm cạnh rẻ nhất nối ra ngoài: (0-1), (1-3), (1-2), (3-4).' },
         { line: 15, op: 'Gộp đồng thời 4 cạnh', cost: 20, mst: [[0, 1, 4], [1, 3, 3], [1, 2, 9], [3, 4, 4]], activeEdge: null, rejectedEdge: null, visited: [0, 1, 2, 3, 4], activeNode: null, w1: 'total_cost = 4 + 3 + 9 + 4 = 20', w2: 'num_components: 5 → 1', text: 'Gộp toàn bộ các cạnh trong cheapest: {0,1,2,3,4} hợp thành 1 cây MST duy nhất!' },
-        { line: 17, op: 'Hoàn tất sau 1 pha: 20', cost: 20, mst: [[0, 1, 4], [1, 3, 3], [1, 2, 9], [3, 4, 4]], activeEdge: null, rejectedEdge: null, visited: [0, 1, 2, 3, 4], activeNode: null, w1: 'total_cost = 20', w2: 'Số pha tối đa ≤ ⌈log₂ N⌉', text: 'num_components == 1 ⇒ dừng ngay sau 1 pha, trả về 20!' }
+        { line: 17, op: 'Hoàn tất sau 1 pha: 20', cost: 20, mst: [[0, 1, 4], [1, 3, 3], [1, 2, 9], [3, 4, 4]], activeEdge: null, rejectedEdge: null, visited: [0, 1, 2, 3, 4], activeNode: null, w1: 'total_cost = 20', w2: 'Số pha tối đa ≤ ⌊log₂ N⌋', text: 'num_components == 1 ⇒ dừng ngay sau 1 pha, trả về 20!' }
       ]
     }
   };
