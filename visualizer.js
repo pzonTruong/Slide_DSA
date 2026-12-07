@@ -10,9 +10,9 @@ const ALGO_CONFIGS = {
     id: 'kruskal',
     name: 'Thuật toán Kruskal (MST + DSU)',
     category: '08 / Trực quan hóa & Mô phỏng tương tác',
-    description: 'Xây dựng Cây bao trùm nhỏ nhất bằng cách quét toàn bộ cạnh tăng dần, kết hợp Disjoint Set Union (DSU) nén đường đi để loại bỏ chu trình.',
+    description: 'Xét cạnh theo trọng số tăng dần và dùng DSU để tránh chu trình.',
     timeComp: 'O(E log E)',
-    spaceComp: 'O(V)',
+    spaceComp: 'O(V + E)',
     filename: 'kruskal_mst.py - Python',
     codeLines: [
       { num: 1, html: `<span class="tok-kw">def</span> <span class="tok-fn">kruskal_mst</span>(<span class="tok-var">edges</span>, <span class="tok-var">num_nodes</span>):` },
@@ -34,11 +34,11 @@ const ALGO_CONFIGS = {
   },
   prim: {
     id: 'prim',
-    name: 'Thuật toán Prim (Min-Heap + Cut Property)',
+    name: 'Thuật toán Prim (Lazy Min-Heap + Cut Property)',
     category: '08 / Trực quan hóa & Mô phỏng tương tác',
-    description: 'Nuôi lớn một cây liên thông duy nhất từ 1 trạm gốc, liên tục kết nạp cạnh có chi phí nhỏ nhất băng qua lát cắt (Cut Property) bằng Min-Heap.',
+    description: 'Dùng Min-Heap để chọn cạnh nhẹ nhất nối cây với một trạm chưa thăm.',
     timeComp: 'O(E log V)',
-    spaceComp: 'O(V)',
+    spaceComp: 'O(V + E)',
     filename: 'prim_mst.py - Python',
     codeLines: [
       { num: 1, html: `<span class="tok-kw">def</span> <span class="tok-fn">prim_mst</span>(<span class="tok-var">adj</span>, <span class="tok-var">start_node</span>, <span class="tok-var">num_nodes</span>):` },
@@ -60,11 +60,40 @@ const ALGO_CONFIGS = {
       { num: 17, html: `    <span class="tok-kw">return</span> <span class="tok-var">mst_edges</span>, <span class="tok-var">total_cost</span>` }
     ]
   },
+  eager_prim: {
+    id: 'eager_prim',
+    name: 'Thuật toán Prim (Eager / IndexedMinHeap)',
+    category: '08 / Trực quan hóa & Mô phỏng tương tác',
+    description: 'Chỉ giữ mỗi đỉnh chưa thăm tối đa 1 lần trong IndexedMinHeap; cập nhật tại chỗ bằng decrease_key.',
+    timeComp: 'O(E log V)',
+    spaceComp: 'PQ O(V) · O(V+E)',
+    filename: 'eager_prim_mst.py - Python',
+    codeLines: [
+      { num: 1, html: `<span class="tok-kw">def</span> <span class="tok-fn">eager_prim_mst</span>(<span class="tok-var">adj</span>, <span class="tok-var">start</span>, <span class="tok-var">num_nodes</span>):` },
+      { num: 2, html: `    <span class="tok-var">visited</span> <span class="tok-op">=</span> <span class="tok-fn">set</span>()` },
+      { num: 3, html: `    <span class="tok-var">dist_to</span> <span class="tok-op">=</span> {<span class="tok-var">start</span>: <span class="tok-num">0.0</span>}; <span class="tok-var">edge_to</span> <span class="tok-op">=</span> {}` },
+      { num: 4, html: `    <span class="tok-var">pq</span> <span class="tok-op">=</span> <span class="tok-fn">IndexedMinHeap</span>(); <span class="tok-var">pq</span>.<span class="tok-fn">insert</span>(<span class="tok-var">start</span>, <span class="tok-num">0.0</span>)` },
+      { num: 5, html: `    <span class="tok-var">mst_edges</span>, <span class="tok-var">total_cost</span> <span class="tok-op">=</span> [], <span class="tok-num">0.0</span>` },
+      { num: 6, html: `    <span class="tok-kw">while</span> <span class="tok-kw">not</span> <span class="tok-var">pq</span>.<span class="tok-fn">is_empty</span>():` },
+      { num: 7, html: `        <span class="tok-var">u</span>, <span class="tok-var">w</span> <span class="tok-op">=</span> <span class="tok-var">pq</span>.<span class="tok-fn">pop</span>()  <span class="tok-comment"># Đỉnh nhẹ nhất (PQ ≤ V)</span>` },
+      { num: 8, html: `        <span class="tok-var">visited</span>.<span class="tok-fn">add</span>(<span class="tok-var">u</span>)` },
+      { num: 9, html: `        <span class="tok-kw">if</span> <span class="tok-var">u</span> <span class="tok-kw">in</span> <span class="tok-var">edge_to</span>:` },
+      { num: 10, html: `            <span class="tok-var">mst_edges</span>.<span class="tok-fn">append</span>((<span class="tok-var">edge_to</span>[<span class="tok-var">u</span>], <span class="tok-var">u</span>, <span class="tok-var">w</span>)); <span class="tok-var">total_cost</span> <span class="tok-op">+=</span> <span class="tok-var">w</span>` },
+      { num: 11, html: `        <span class="tok-kw">for</span> <span class="tok-var">v</span>, <span class="tok-var">nw</span> <span class="tok-kw">in</span> <span class="tok-var">adj</span>[<span class="tok-var">u</span>]:` },
+      { num: 12, html: `            <span class="tok-kw">if</span> <span class="tok-var">v</span> <span class="tok-kw">in</span> <span class="tok-var">visited</span>: <span class="tok-kw">continue</span>` },
+      { num: 13, html: `            <span class="tok-kw">if</span> <span class="tok-var">nw</span> <span class="tok-op">&lt;</span> <span class="tok-var">dist_to</span>.<span class="tok-fn">get</span>(<span class="tok-var">v</span>, <span class="tok-fn">float</span>(<span class="tok-str">'inf'</span>)):` },
+      { num: 14, html: `                <span class="tok-var">dist_to</span>[<span class="tok-var">v</span>], <span class="tok-var">edge_to</span>[<span class="tok-var">v</span>] <span class="tok-op">=</span> <span class="tok-var">nw</span>, <span class="tok-var">u</span>` },
+      { num: 15, html: `                <span class="tok-kw">if</span> <span class="tok-var">pq</span>.<span class="tok-fn">contains</span>(<span class="tok-var">v</span>): <span class="tok-var">pq</span>.<span class="tok-fn">decrease_key</span>(<span class="tok-var">v</span>, <span class="tok-var">nw</span>)` },
+      { num: 16, html: `                <span class="tok-kw">else</span>: <span class="tok-var">pq</span>.<span class="tok-fn">insert</span>(<span class="tok-var">v</span>, <span class="tok-var">nw</span>)` },
+      { num: 17, html: `            <span class="tok-comment"># else: nw ≥ dist_to[v] → bỏ qua, không đẩy trùng</span>` },
+      { num: 18, html: `    <span class="tok-kw">return</span> <span class="tok-var">mst_edges</span>, <span class="tok-var">total_cost</span>` }
+    ]
+  },
   boruvka: {
     id: 'boruvka',
     name: 'Thuật toán Borůvka (Khử song song)',
     category: '08 / Trực quan hóa & Mô phỏng tương tác',
-    description: 'Thuật toán MST song song đầu tiên trong lịch sử (1926): Trong mỗi vòng lặp, mọi cụm đồng thời tìm cạnh rẻ nhất nối ra ngoài và gộp lại.',
+    description: 'Mỗi cụm chọn cạnh nhẹ nhất nối ra ngoài, sau đó các cụm gộp lại.',
     timeComp: 'O(E log V)',
     spaceComp: 'O(V + E)',
     filename: 'boruvka_mst.py - Python',
@@ -573,6 +602,185 @@ function buildPrimSteps() {
 }
 
 // =====================================================================
+// STEP GENERATOR 2B: EAGER PRIM'S ALGORITHM (INDEXED MIN-HEAP)
+// =====================================================================
+function buildEagerPrimSteps() {
+  const steps = [];
+  const nodes = NETWORK_NODES.map(n => ({ ...n }));
+  const edges = NETWORK_EDGES.map(e => ({ ...e }));
+
+  const adj = {};
+  nodes.forEach(n => adj[n.id] = []);
+  edges.forEach(e => {
+    adj[e.u].push({ v: e.v, w: e.w, edgeId: e.id });
+    adj[e.v].push({ v: e.u, w: e.w, edgeId: e.id });
+  });
+
+  const startNode = 'H01';
+  const visited = new Set();
+  const distTo = { [startNode]: 0.0 };
+  const edgeTo = {};
+  const pqMap = new Map();
+  const mst = [];
+  let totalCost = 0.0;
+  let peakPqSize = 0;
+
+  function pqStack() {
+    return Array.from(pqMap.entries())
+      .sort((a, b) => a[1] - b[1] || a[0].localeCompare(b[0]))
+      .map(([node, w]) => `${node}:${w.toFixed(1)}`);
+  }
+
+  function makeCanvas({ candidateEdge = null, rejectedEdge = null, candidateNode = null, isFinished = false } = {}) {
+    return {
+      nodes: nodes.map(n => {
+        let state = 'normal';
+        if (isFinished) state = 'mst';
+        else if (n.id === startNode && visited.size <= 1) state = 'root';
+        else if (visited.has(n.id)) state = 'mst';
+        else if (n.id === candidateNode) state = 'candidate';
+        return { ...n, state };
+      }),
+      edges: edges.map(edgeItem => {
+        let state = 'normal';
+        if (mst.some(m => m.id === edgeItem.id)) state = 'mst';
+        else if (rejectedEdge && edgeItem.id === rejectedEdge.id) state = 'rejected';
+        else if (candidateEdge && edgeItem.id === candidateEdge.id) state = 'candidate';
+        return { ...edgeItem, state };
+      }),
+      candidateEdge,
+      visitedSet: new Set(visited),
+      ...(isFinished ? { isFinished: true } : {})
+    };
+  }
+
+  // Step 0: Init function
+  steps.push({
+    line: 1,
+    vars: { p: `start = ${startNode}`, turn: 'Khởi tạo IMH', cross: '0.0 km', stack: [] },
+    watch: { 'algorithm': 'Eager Prim (IMH)', 'start': startNode, 'pq.size': '0 (≤ V)', 'total_cost': '0.0 km' },
+    canvas: makeCanvas(),
+    narrative: `Khởi tạo eager_prim_mst(): Khác với Lazy Prim, mỗi đỉnh chưa thăm chỉ tồn tại tối đa 1 bản ghi trong IndexedMinHeap (PQ ≤ V).`
+  });
+
+  // Step 1: pq = IndexedMinHeap(); pq.insert(start, 0.0)
+  pqMap.set(startNode, 0.0);
+  peakPqSize = Math.max(peakPqSize, pqMap.size);
+  steps.push({
+    line: 4,
+    vars: { p: `pq.insert('${startNode}', 0.0)`, turn: 'INSERT ĐỈNH GỐC', cross: '0.0 km', stack: pqStack() },
+    watch: { 'dist_to[H01]': '0.0 km', 'pq.size': `${pqMap.size} (≤ 6)`, 'pos': `{${startNode}: 0}`, 'total_cost': '0.0 km' },
+    canvas: makeCanvas({ candidateNode: startNode }),
+    narrative: `pq.insert('${startNode}', 0.0): Chèn trạm đầu não Long Biên (${startNode}) vào IndexedMinHeap với dist_to[${startNode}] = 0.0.`
+  });
+
+  // Main Eager Prim loop
+  while (pqMap.size > 0) {
+    let bestNode = null;
+    let bestW = Infinity;
+    for (const [node, w] of pqMap.entries()) {
+      if (w < bestW || (w === bestW && (bestNode === null || node < bestNode))) {
+        bestNode = node;
+        bestW = w;
+      }
+    }
+    pqMap.delete(bestNode);
+
+    if (bestNode === startNode) {
+      visited.add(startNode);
+      steps.push({
+        line: 7,
+        vars: { p: `pq.pop() = ('${startNode}', 0.0)`, turn: 'NẠP ĐỈNH GỐC', cross: '0.0 km', stack: pqStack() },
+        watch: { 'popped': `(${startNode}, 0.0)`, 'visited': `{${startNode}}`, 'pq.size': `${pqMap.size}`, 'total_cost': '0.0 km' },
+        canvas: makeCanvas(),
+        narrative: `pq.pop(): Lấy đỉnh gốc ${startNode} ra khỏi IndexedMinHeap và đưa vào tập visited. Bắt đầu mở rộng các cạnh kề từ ${startNode}.`
+      });
+    } else {
+      const e = edgeTo[bestNode];
+      // Pop min vertex from IMH (Line 7)
+      steps.push({
+        line: 7,
+        vars: { p: `pq.pop() = ('${bestNode}', ${bestW.toFixed(1)})`, turn: 'ĐỈNH RẺ NHẤT', cross: `${bestW.toFixed(1)} km`, stack: pqStack() },
+        watch: { 'popped': `(${bestNode}, ${bestW.toFixed(1)} km)`, 'edge_to': `${e.u} ↔ ${e.v}`, 'pq.size': `${pqMap.size}`, 'total_cost': `${totalCost.toFixed(1)} km` },
+        canvas: makeCanvas({ candidateEdge: e, candidateNode: bestNode }),
+        narrative: `pq.pop(): Lấy đỉnh ${bestNode} có dist_to nhỏ nhất (${bestW.toFixed(1)} km qua cạnh ${e.u} ↔ ${e.v}). Vì IMH không chứa bản sao cũ, không cần kiểm tra stale!`
+      });
+
+      // Add node to visited & append edge to MST (Line 10)
+      visited.add(bestNode);
+      mst.push(e);
+      totalCost += bestW;
+
+      steps.push({
+        line: 10,
+        vars: { p: `NẠP (${e.u} ↔ ${e.v})`, turn: 'ACCEPT ✓', cross: `Tổng ${totalCost.toFixed(1)} km`, stack: pqStack() },
+        watch: { 'visited.size': `${visited.size}/6`, 'mst.count': `${mst.length}/5`, 'pq.size': `${pqMap.size}`, 'total_cost': `${totalCost.toFixed(1)} km` },
+        canvas: makeCanvas(),
+        narrative: `mst_edges.append(${e.u}-${e.v}): Kết nạp trạm ${bestNode} vào cây MST (+${bestW.toFixed(1)} km). Tổng chi phí hiện tại: ${totalCost.toFixed(1)} km.`
+      });
+    }
+
+    // Relax outgoing edges from bestNode
+    for (const neighbor of adj[bestNode]) {
+      const { v, w: nw, edgeId } = neighbor;
+      if (visited.has(v)) continue;
+
+      const prevW = Object.prototype.hasOwnProperty.call(distTo, v) ? distTo[v] : Infinity;
+      const prevEdge = edgeTo[v] || null;
+      const curEdge = { id: edgeId, u: bestNode, v, w: nw };
+
+      if (nw < prevW) {
+        const alreadyInPq = pqMap.has(v);
+        distTo[v] = nw;
+        edgeTo[v] = curEdge;
+        pqMap.set(v, nw);
+        peakPqSize = Math.max(peakPqSize, pqMap.size);
+
+        if (alreadyInPq) {
+          // KEY EVENT: pq.decrease_key(v, nw) (Line 15)
+          steps.push({
+            line: 15,
+            vars: { p: `decrease_key('${v}', ${nw.toFixed(1)})`, turn: `CẬP NHẬT ${prevW.toFixed(1)} → ${nw.toFixed(1)}`, cross: `${nw.toFixed(1)} km`, stack: pqStack() },
+            watch: { [`pq.contains(${v})`]: 'True (cập nhật tại chỗ)', [`dist_to[${v}]`]: `${prevW.toFixed(1)} ➔ ${nw.toFixed(1)} km`, [`edge_to[${v}]`]: `${prevEdge.u} ➔ ${bestNode}`, 'pq.size': `${pqMap.size} (≤ 6)` },
+            canvas: makeCanvas({ candidateEdge: curEdge, rejectedEdge: prevEdge, candidateNode: v }),
+            narrative: `pq.decrease_key('${v}', ${nw.toFixed(1)}): Tuyến ${bestNode} ↔ ${v} (${nw.toFixed(1)} km) rẻ hơn tuyến cũ ${prevEdge.u} ↔ ${v} (${prevW.toFixed(1)} km). Cập nhật trực tiếp vị trí ${v} trong IndexedMinHeap O(log V) mà không đẩy trùng!`
+          });
+        } else {
+          // pq.insert(v, nw) (Line 16)
+          steps.push({
+            line: 16,
+            vars: { p: `pq.insert('${v}', ${nw.toFixed(1)})`, turn: 'INSERT ĐỈNH MỚI', cross: `${nw.toFixed(1)} km`, stack: pqStack() },
+            watch: { [`pq.contains(${v})`]: 'False (chèn mới)', [`dist_to[${v}]`]: `${nw.toFixed(1)} km`, [`edge_to[${v}]`]: bestNode, 'pq.size': `${pqMap.size} (≤ 6)` },
+            canvas: makeCanvas({ candidateEdge: curEdge, candidateNode: v }),
+            narrative: `pq.insert('${v}', ${nw.toFixed(1)}): Trạm ${v} lần đầu chạm lát cắt qua tuyến ${bestNode} ↔ ${v} (${nw.toFixed(1)} km) ⇒ chèn vào IndexedMinHeap.`
+          });
+        }
+      } else {
+        // KEY EVENT: nw >= dist_to[v] -> skip without pushing duplicate (Line 17)
+        steps.push({
+          line: 17,
+          vars: { p: `${bestNode} ↔ ${v} (${nw.toFixed(1)} ≥ ${prevW.toFixed(1)})`, turn: 'BỎ QUA ✗ (KHÔNG PUSH)', cross: `${nw.toFixed(1)} km`, stack: pqStack() },
+          watch: { 'check': `${nw.toFixed(1)} < ${prevW.toFixed(1)} → False`, [`giữ_nguyên`]: `${prevEdge.u} ↔ ${v} (${prevW.toFixed(1)} km)`, 'pq.size': `${pqMap.size} (không phình)`, 'total_cost': `${totalCost.toFixed(1)} km` },
+          canvas: makeCanvas({ rejectedEdge: curEdge, candidateNode: v }),
+          narrative: `Bỏ qua tuyến ${bestNode} ↔ ${v} (${nw.toFixed(1)} km): Vì ${nw.toFixed(1)} ≥ dist_to[${v}] (${prevW.toFixed(1)} km từ ${prevEdge.u}), Eager Prim bỏ qua ngay và không đẩy bản sao rác vào Heap như Lazy Prim!`
+        });
+      }
+    }
+  }
+
+  // Final step: return MST (Line 18)
+  steps.push({
+    line: 18,
+    vars: { p: 'HOÀN THÀNH', turn: 'CÂY LIÊN THÔNG', cross: `Tổng ${totalCost.toFixed(1)} km`, stack: [] },
+    watch: { 'status': 'MST hoàn chỉnh', 'mst.count': `${mst.length}/5`, 'peak_pq_size': `${peakPqSize} (≤ V=6)`, 'total_cost': `${totalCost.toFixed(1)} km` },
+    canvas: makeCanvas({ isFinished: true }),
+    narrative: `return mst_edges, total_cost: Eager Prim hoàn tất 5 tuyến MST với tổng chi phí ${totalCost.toFixed(1)} km; kích thước IndexedMinHeap tối đa chỉ ${peakPqSize} đỉnh (≤ V) và không có phần tử rác!`
+  });
+
+  return { steps, nodes, edges };
+}
+
+// =====================================================================
 // STEP GENERATOR 3: BORŮVKA'S ALGORITHM (PARALLEL REDUCTION)
 // =====================================================================
 function buildBoruvkaSteps() {
@@ -608,7 +816,7 @@ function buildBoruvkaSteps() {
   steps.push({
     line: 4,
     vars: { p: 'components = 6', turn: '6 Cụm riêng rẽ', cross: '0.0 km', stack: ['Cụm 1..6'] },
-    watch: { 'num_components': '6', 'rounds_max': '≤ ⌈log₂ 6⌉ = 3', 'mst.count': '0/5' },
+    watch: { 'num_components': '6', 'rounds_max': '≤ ⌊log₂ 6⌋ = 2', 'mst.count': '0/5' },
     canvas: {
       nodes: nodes.map(n => ({ ...n, state: 'normal' })),
       edges: edges.map(e => ({ ...e, state: 'normal' })),
@@ -616,7 +824,7 @@ function buildBoruvkaSteps() {
       cheapestEdges: [],
       clusterRoots: { ...parent }
     },
-    narrative: `Khởi tạo 6 thành phần liên thông độc lập. Số vòng tối đa không quá ⌈log₂ 6⌉ = 3 vòng.`
+    narrative: `Khởi tạo 6 thành phần liên thông độc lập. Số vòng tối đa không quá ⌊log₂ 6⌋ = 2 vòng.`
   });
 
   // ===================== ROUND 1 =====================
@@ -649,7 +857,7 @@ function buildBoruvkaSteps() {
 
   steps.push({
     line: 11,
-    vars: { p: '4 Cạnh Rẻ Nhất', turn: 'SONG SONG ✦', cross: '4.8, 5.5, 6.0, 9.1', stack: round1Cheapest.map(e => `${e.u}-${e.v}`) },
+    vars: { p: '4 Cạnh Rẻ Nhất', turn: 'SONG SONG', cross: '4.8, 5.5, 6.0, 9.1', stack: round1Cheapest.map(e => `${e.u}-${e.v}`) },
     watch: { 'cheapest[W01]': 'W01-D01 (4.8)', 'cheapest[D02]': 'D02-W02 (5.5)', 'cheapest[H01]': 'H01-D02 (6.0)', 'cheapest[W03]': 'W02-W03 (9.1)' },
     canvas: {
       nodes: nodes.map(n => ({ ...n, state: 'candidate' })),
@@ -724,7 +932,7 @@ function buildBoruvkaSteps() {
       cheapestEdges: round2Cheapest,
       clusterRoots: { ...parent }
     },
-    narrative: `Cả hai cụm đều chọn tuyến W01 ↔ W02 (7.2 km) vì rẻ hơn tuyến W03 ↔ D01 (12.0 km) và H01 ↔ W02 (14.5 km).`
+    narrative: `Sau Vòng 1 còn 2 cụm: Cụm A {W01, D01} và Cụm B {H01, D02, W02, W03}. Cạnh nội cụm H01 ↔ W02 (14.5 km) bị bỏ qua ngay tại điều kiện find(u) != find(v). Giữa các cầu nối hai cụm, cả hai đều chọn tuyến W01 ↔ W02 (7.2 km) vì nhẹ hơn tuyến W03 ↔ D01 (12.0 km).`
   });
 
   // Union round 2
@@ -874,11 +1082,9 @@ function switchAlgorithm(algoId) {
 
   // Update Algo Tab active pill
   document.querySelectorAll('.algo-tab-btn').forEach(btn => {
-    if (btn.dataset.algo === algoId) {
-      btn.classList.add('active');
-    } else {
-      btn.classList.remove('active');
-    }
+    const selected = btn.dataset.algo === algoId;
+    btn.classList.toggle('active', selected);
+    btn.setAttribute('aria-pressed', String(selected));
   });
 
   // Dynamic variable labels according to algorithm semantics
@@ -897,6 +1103,11 @@ function switchAlgorithm(algoId) {
     if (varTurnName) varTurnName.textContent = 'kiểm_tra_cut';
     if (varCrossName) varCrossName.textContent = 'trọng_số';
     if (stackLabel) stackLabel.textContent = 'ĐÃ THĂM (VISITED):';
+  } else if (algoId === 'eager_prim') {
+    if (varPName) varPName.textContent = 'đỉnh / cạnh';
+    if (varTurnName) varTurnName.textContent = 'thao_tác_imh';
+    if (varCrossName) varCrossName.textContent = 'trọng_số';
+    if (stackLabel) stackLabel.textContent = 'HÀNG ĐỢI IMH (PQ):';
   } else if (algoId === 'boruvka') {
     if (varPName) varPName.textContent = 'vòng_lặp';
     if (varTurnName) varTurnName.textContent = 'song_song';
@@ -910,6 +1121,9 @@ function switchAlgorithm(algoId) {
     vizState.steps = res.steps;
   } else if (algoId === 'prim') {
     const res = buildPrimSteps();
+    vizState.steps = res.steps;
+  } else if (algoId === 'eager_prim') {
+    const res = buildEagerPrimSteps();
     vizState.steps = res.steps;
   } else if (algoId === 'boruvka') {
     const res = buildBoruvkaSteps();
@@ -1014,6 +1228,7 @@ function renderCurrentStep() {
   if (stackLabelEl) {
     if (vizState.currentAlgo === 'kruskal') stackLabelEl.textContent = 'TẬP CẠNH MST:';
     else if (vizState.currentAlgo === 'prim') stackLabelEl.textContent = 'ĐÃ THĂM (VISITED):';
+    else if (vizState.currentAlgo === 'eager_prim') stackLabelEl.textContent = 'HÀNG ĐỢI IMH (PQ):';
     else stackLabelEl.textContent = 'CẠNH RẺ NHẤT:';
   }
 
@@ -1055,9 +1270,10 @@ function renderCurrentStep() {
 
   // 5. Update Narrative Bar
   const narrativeEl = document.getElementById('algoNarrativeText');
-  if (narrativeEl) {
+  if (narrativeEl && narrativeEl.textContent !== step.narrative) {
     narrativeEl.textContent = step.narrative;
     narrativeEl.title = step.narrative;
+    narrativeEl.scrollTop = 0;
   }
 
   // 6. Update Scrubber & Counter Badges
@@ -1285,12 +1501,12 @@ function renderIsometricCanvas(cState) {
       if (isMst) {
         stroke = isLight ? '#059669' : '#34d399'; // Emerald MST
         strokeWidth = '4';
-        filter = 'url(#glowCyan)';
+        filter = 'url(#glowEdge)';
       } else if (isCandidate) {
         stroke = isLight ? '#0284c7' : '#00f0ff'; // Electric Cyan Candidate
         strokeWidth = '3.5';
         strokeDash = '6 4';
-        filter = 'url(#glowCyan)';
+        filter = 'url(#glowEdge)';
       } else if (isRejected) {
         stroke = isLight ? '#dc2626' : '#ef4444'; // Crimson Rejected Cycle
         strokeWidth = '3.2';
@@ -1340,7 +1556,7 @@ function renderIsometricCanvas(cState) {
       pillText.setAttribute('text-anchor', 'middle');
       pillText.setAttribute('fill', pillTextCol);
       pillText.setAttribute('font-family', 'JetBrains Mono');
-      pillText.setAttribute('font-size', '11.5');
+      pillText.setAttribute('font-size', '14');
       pillText.setAttribute('font-weight', '700');
       pillText.textContent = `${e.w}k`;
 
@@ -1449,7 +1665,7 @@ function renderIsometricCanvas(cState) {
     text.setAttribute('text-anchor', 'middle');
     text.setAttribute('fill', isLight ? '#0f172a' : '#ffffff');
     text.setAttribute('font-family', 'JetBrains Mono');
-    text.setAttribute('font-size', '11.5');
+    text.setAttribute('font-size', '14');
     text.setAttribute('font-weight', '700');
     text.setAttribute('pointer-events', 'none');
     text.textContent = p.id;
@@ -1462,7 +1678,7 @@ function renderIsometricCanvas(cState) {
     labelBg.setAttribute('x', String(-labelW / 2));
     labelBg.setAttribute('y', '24');
     labelBg.setAttribute('width', String(labelW));
-    labelBg.setAttribute('height', '17');
+    labelBg.setAttribute('height', '20');
     labelBg.setAttribute('rx', '4');
     labelBg.setAttribute('fill', isLight ? 'rgba(255, 255, 255, 0.92)' : 'rgba(9, 12, 19, 0.85)');
     labelBg.setAttribute('stroke', isLight ? 'rgba(148, 163, 184, 0.45)' : 'rgba(255, 255, 255, 0.12)');
@@ -1471,11 +1687,11 @@ function renderIsometricCanvas(cState) {
     g.appendChild(labelBg);
 
     const nameLabel = document.createElementNS('http://www.w3.org/2000/svg', 'text');
-    nameLabel.setAttribute('y', '36');
+    nameLabel.setAttribute('y', '38');
     nameLabel.setAttribute('text-anchor', 'middle');
     nameLabel.setAttribute('fill', isLight ? '#0f172a' : '#e2e8f0');
     nameLabel.setAttribute('font-family', 'Inter');
-    nameLabel.setAttribute('font-size', '10.5');
+    nameLabel.setAttribute('font-size', '13');
     nameLabel.setAttribute('font-weight', '600');
     nameLabel.setAttribute('pointer-events', 'none');
     nameLabel.textContent = shortName;
@@ -1563,7 +1779,7 @@ function pauseAutoPlay() {
   }
   const playBtn = document.getElementById('ctrlAutoPlayBtn');
   if (playBtn) {
-    playBtn.textContent = '▶ Tự động (Play)';
+    playBtn.textContent = '▶ Tự động';
     playBtn.classList.remove('playing');
   }
 }
@@ -1685,7 +1901,7 @@ function setupViewControls() {
     isoBtn.addEventListener('click', () => {
       vizState.viewMode = vizState.viewMode === 'iso' ? '2d' : 'iso';
       if (isoBtnText) {
-        isoBtnText.textContent = vizState.viewMode === 'iso' ? '2.5D Isometric' : '2D Mặt phẳng';
+        isoBtnText.textContent = vizState.viewMode === 'iso' ? 'Góc nhìn 2.5D' : 'Góc nhìn 2D';
       }
       isoBtn.classList.toggle('active', vizState.viewMode === 'iso');
       renderCurrentStep();
@@ -1698,7 +1914,7 @@ function setupViewControls() {
       vizState.layoutMode = vizState.layoutMode === 'split' ? 'stacked' : 'split';
       studioLayout.classList.toggle('stacked', vizState.layoutMode === 'stacked');
       if (layoutBtnText) {
-        layoutBtnText.textContent = vizState.layoutMode === 'split' ? 'Chia đôi (Split)' : 'Xếp dọc (Stacked)';
+        layoutBtnText.textContent = vizState.layoutMode === 'split' ? 'Chia đôi' : 'Xếp dọc';
       }
       layoutBtn.classList.toggle('active', vizState.layoutMode === 'stacked');
     });
@@ -1716,7 +1932,7 @@ function setupViewControls() {
       theaterBtn.classList.toggle('active', vizState.theaterMode);
       const labelSpan = theaterBtn.querySelector('span:last-child');
       if (labelSpan) {
-        labelSpan.textContent = vizState.theaterMode ? 'Thoát Toàn cảnh (Esc)' : 'Toàn cảnh (Theater)';
+        labelSpan.textContent = vizState.theaterMode ? 'Thoát toàn cảnh (Esc)' : 'Toàn cảnh';
       }
       const iconSpan = theaterBtn.querySelector('.btn-icon');
       if (iconSpan) {
@@ -1808,31 +2024,23 @@ if (typeof window !== 'undefined') {
   window.resetZoom = resetZoom;
 }
 
+function clientToSvgSpace(svg, clientX, clientY) {
+  const transform = svg.getScreenCTM();
+  if (!transform) return null;
+  const point = svg.createSVGPoint();
+  point.x = clientX;
+  point.y = clientY;
+  return point.matrixTransform(transform.inverse());
+}
+
 function clientToIsoSpace(clientX, clientY) {
   const svg = document.getElementById('algoIsoSvg');
-  const container = document.getElementById('isoZoomContainer');
-  if (svg && container && typeof svg.createSVGPoint === 'function' && typeof container.getScreenCTM === 'function') {
-    const ctm = container.getScreenCTM();
-    if (ctm) {
-      const pt = svg.createSVGPoint();
-      pt.x = clientX;
-      pt.y = clientY;
-      const localPt = pt.matrixTransform(ctm.inverse());
-      return { x: localPt.x, y: localPt.y };
-    }
-  }
-  if (svg && typeof svg.getBoundingClientRect === 'function') {
-    const rect = svg.getBoundingClientRect();
-    const w = rect.width || 840;
-    const h = rect.height || 460;
-    const svgX = ((clientX - rect.left) / w) * 840;
-    const svgY = ((clientY - rect.top) / h) * 460;
-    return {
-      x: (svgX - vizZoom.x) / vizZoom.scale,
-      y: (svgY - vizZoom.y) / vizZoom.scale
-    };
-  }
-  return { x: 420, y: 230 };
+  const point = svg && clientToSvgSpace(svg, clientX, clientY);
+  if (!point) return { x: 420, y: 230 };
+  return {
+    x: (point.x - vizZoom.x) / vizZoom.scale,
+    y: (point.y - vizZoom.y) / vizZoom.scale
+  };
 }
 
 function setupZoomAndPanControls() {
@@ -1869,27 +2077,28 @@ function setupZoomAndPanControls() {
     wrapper.dataset.bound = '1';
 
     // Wheel zoom on Canvas
-    wrapper.addEventListener('wheel', (e) => {
+    svg.addEventListener('wheel', (e) => {
+      const point = clientToSvgSpace(svg, e.clientX, e.clientY);
+      if (!point) return;
       e.preventDefault();
-      const rect = svg.getBoundingClientRect();
-      const svgPointX = ((e.clientX - rect.left) / (rect.width || 840)) * 840;
-      const svgPointY = ((e.clientY - rect.top) / (rect.height || 460)) * 460;
 
       const factor = e.deltaY < 0 ? 1.15 : 0.87;
       const targetScale = Math.max(vizZoom.minScale, Math.min(vizZoom.maxScale, Number((vizZoom.scale * factor).toFixed(2))));
 
-      vizZoom.x = svgPointX - (svgPointX - vizZoom.x) * (targetScale / vizZoom.scale);
-      vizZoom.y = svgPointY - (svgPointY - vizZoom.y) * (targetScale / vizZoom.scale);
+      vizZoom.x = point.x - (point.x - vizZoom.x) * (targetScale / vizZoom.scale);
+      vizZoom.y = point.y - (point.y - vizZoom.y) * (targetScale / vizZoom.scale);
       vizZoom.scale = targetScale;
       applyZoomTransform();
     }, { passive: false });
 
     // Background Drag Pan (only when NOT grabbing a node or dock)
-    wrapper.addEventListener('mousedown', (e) => {
-      if (e.target.closest('.canvas-zoom-dock') || e.target.closest('.canvas-legend-dock') || e.target.closest('.iso-node-group')) return;
+    svg.addEventListener('mousedown', (e) => {
+      if (e.target.closest('.iso-node-group')) return;
+      const point = clientToSvgSpace(svg, e.clientX, e.clientY);
+      if (!point) return;
       vizZoom.isDragging = true;
-      vizZoom.startX = e.clientX;
-      vizZoom.startY = e.clientY;
+      vizZoom.startX = point.x;
+      vizZoom.startY = point.y;
       vizZoom.originX = vizZoom.x;
       vizZoom.originY = vizZoom.y;
       wrapper.style.cursor = 'grabbing';
@@ -1917,11 +2126,10 @@ function setupZoomAndPanControls() {
 
       // Priority 2: Canvas Panning
       if (vizZoom.isDragging) {
-        const rect = svg.getBoundingClientRect();
-        const scaleX = 840 / (rect.width || 840);
-        const scaleY = 460 / (rect.height || 460);
-        vizZoom.x = (vizZoom.originX || 0) + (e.clientX - vizZoom.startX) * scaleX;
-        vizZoom.y = (vizZoom.originY || 0) + (e.clientY - vizZoom.startY) * scaleY;
+        const point = clientToSvgSpace(svg, e.clientX, e.clientY);
+        if (!point) return;
+        vizZoom.x = vizZoom.originX + point.x - vizZoom.startX;
+        vizZoom.y = vizZoom.originY + point.y - vizZoom.startY;
         applyZoomTransform();
       }
     };
@@ -1946,8 +2154,8 @@ function setupZoomAndPanControls() {
       window.addEventListener('touchend', handlePointerUp);
     }
 
-    wrapper.addEventListener('dblclick', (e) => {
-      if (e.target.closest('.canvas-zoom-dock') || e.target.closest('.canvas-legend-dock') || e.target.closest('.iso-node-group')) return;
+    svg.addEventListener('dblclick', (e) => {
+      if (e.target.closest('.iso-node-group')) return;
       resetZoom();
     });
   }
@@ -1977,7 +2185,7 @@ function setupCodeCopyBtn() {
       }, 1800);
     }).catch(() => {
       btn.textContent = '✓ Copied';
-      setTimeout(() => { btn.textContent = '📋 Copy'; }, 1500);
+      setTimeout(() => { btn.textContent = 'Sao chép'; }, 1500);
     });
   });
 }

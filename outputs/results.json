@@ -1,0 +1,490 @@
+{
+  "metadata": {
+    "python_version": "3.14.4",
+    "python_implementation": "CPython",
+    "cpu_model": "13th Gen Intel(R) Core(TM) i5-13500HX",
+    "cpu_affinity": [
+      0
+    ],
+    "warmup_runs": 3,
+    "timed_reps": 15,
+    "timer": "time.perf_counter_ns",
+    "variant": "L2-A (MinHeap, IndexedMinHeap, DSU from algorithms/)",
+    "lazy_prim_mode": "textbook (no dist[v] filter)",
+    "boruvka_mode": "sequential, iterative DSU, strict (w, edge_id) tie-breaking, active-edge filtering",
+    "peak_ram_included": false,
+    "mst_tolerance": 1e-06,
+    "tie_breaking_self_test": {
+      "passed": true,
+      "cases": [
+        "4-cycle equal weight=1.0",
+        "3x random V=50 E=200 w in {1,2,3}"
+      ]
+    }
+  },
+  "benchmarks": {
+    "sparse": {
+      "label": "Đồ Thị Thưa (E = 2.5·V)",
+      "algorithms": [
+        "kruskal",
+        "lazy_prim",
+        "eager_prim",
+        "boruvka"
+      ],
+      "entries": [
+        {
+          "V": 200,
+          "E": 500,
+          "seed": 1200,
+          "mst_weight": 5193.946627,
+          "algorithms": {
+            "kruskal": {
+              "median_ms": 0.132,
+              "q1_ms": 0.122,
+              "q3_ms": 0.1358,
+              "iqr_ms": 0.0137,
+              "min_ms": 0.1192,
+              "max_ms": 0.1781
+            },
+            "lazy_prim": {
+              "median_ms": 0.5786,
+              "q1_ms": 0.5562,
+              "q3_ms": 0.5861,
+              "iqr_ms": 0.0299,
+              "min_ms": 0.5244,
+              "max_ms": 0.9802
+            },
+            "eager_prim": {
+              "median_ms": 0.3915,
+              "q1_ms": 0.3833,
+              "q3_ms": 0.4188,
+              "iqr_ms": 0.0356,
+              "min_ms": 0.3564,
+              "max_ms": 0.4503
+            },
+            "boruvka": {
+              "median_ms": 0.3672,
+              "q1_ms": 0.3553,
+              "q3_ms": 0.377,
+              "iqr_ms": 0.0216,
+              "min_ms": 0.3446,
+              "max_ms": 0.4168
+            }
+          }
+        },
+        {
+          "V": 500,
+          "E": 1250,
+          "seed": 1500,
+          "mst_weight": 11574.144493,
+          "algorithms": {
+            "kruskal": {
+              "median_ms": 0.3906,
+              "q1_ms": 0.38,
+              "q3_ms": 0.4254,
+              "iqr_ms": 0.0455,
+              "min_ms": 0.3657,
+              "max_ms": 0.487
+            },
+            "lazy_prim": {
+              "median_ms": 1.7791,
+              "q1_ms": 1.7432,
+              "q3_ms": 1.8077,
+              "iqr_ms": 0.0645,
+              "min_ms": 1.6974,
+              "max_ms": 1.8315
+            },
+            "eager_prim": {
+              "median_ms": 1.2294,
+              "q1_ms": 1.1971,
+              "q3_ms": 1.2854,
+              "iqr_ms": 0.0882,
+              "min_ms": 1.1859,
+              "max_ms": 1.4382
+            },
+            "boruvka": {
+              "median_ms": 1.3091,
+              "q1_ms": 1.2848,
+              "q3_ms": 1.351,
+              "iqr_ms": 0.0663,
+              "min_ms": 1.2713,
+              "max_ms": 1.3804
+            }
+          }
+        },
+        {
+          "V": 1000,
+          "E": 2500,
+          "seed": 2000,
+          "mst_weight": 23925.747482,
+          "algorithms": {
+            "kruskal": {
+              "median_ms": 0.9354,
+              "q1_ms": 0.9073,
+              "q3_ms": 0.9562,
+              "iqr_ms": 0.0489,
+              "min_ms": 0.8794,
+              "max_ms": 1.5263
+            },
+            "lazy_prim": {
+              "median_ms": 4.2308,
+              "q1_ms": 4.1264,
+              "q3_ms": 4.3729,
+              "iqr_ms": 0.2464,
+              "min_ms": 4.0095,
+              "max_ms": 4.647
+            },
+            "eager_prim": {
+              "median_ms": 3.0392,
+              "q1_ms": 2.9805,
+              "q3_ms": 3.2424,
+              "iqr_ms": 0.2618,
+              "min_ms": 2.9631,
+              "max_ms": 3.3858
+            },
+            "boruvka": {
+              "median_ms": 3.2709,
+              "q1_ms": 3.22,
+              "q3_ms": 3.3337,
+              "iqr_ms": 0.1137,
+              "min_ms": 3.1218,
+              "max_ms": 3.6237
+            }
+          }
+        },
+        {
+          "V": 1500,
+          "E": 3750,
+          "seed": 2500,
+          "mst_weight": 35821.449458,
+          "algorithms": {
+            "kruskal": {
+              "median_ms": 1.4434,
+              "q1_ms": 1.4059,
+              "q3_ms": 1.4993,
+              "iqr_ms": 0.0933,
+              "min_ms": 1.3689,
+              "max_ms": 2.2631
+            },
+            "lazy_prim": {
+              "median_ms": 6.8494,
+              "q1_ms": 6.7732,
+              "q3_ms": 6.9738,
+              "iqr_ms": 0.2005,
+              "min_ms": 6.57,
+              "max_ms": 7.9532
+            },
+            "eager_prim": {
+              "median_ms": 5.0831,
+              "q1_ms": 4.9819,
+              "q3_ms": 5.2135,
+              "iqr_ms": 0.2315,
+              "min_ms": 4.8277,
+              "max_ms": 5.5319
+            },
+            "boruvka": {
+              "median_ms": 4.9819,
+              "q1_ms": 4.9388,
+              "q3_ms": 5.1447,
+              "iqr_ms": 0.2059,
+              "min_ms": 4.8587,
+              "max_ms": 5.3235
+            }
+          }
+        },
+        {
+          "V": 2500,
+          "E": 6250,
+          "seed": 3500,
+          "mst_weight": 58883.281499,
+          "algorithms": {
+            "kruskal": {
+              "median_ms": 2.6289,
+              "q1_ms": 2.5846,
+              "q3_ms": 2.7454,
+              "iqr_ms": 0.1608,
+              "min_ms": 2.4209,
+              "max_ms": 3.3718
+            },
+            "lazy_prim": {
+              "median_ms": 13.5653,
+              "q1_ms": 13.2325,
+              "q3_ms": 13.8402,
+              "iqr_ms": 0.6078,
+              "min_ms": 12.3861,
+              "max_ms": 14.1279
+            },
+            "eager_prim": {
+              "median_ms": 10.3879,
+              "q1_ms": 10.2732,
+              "q3_ms": 10.5713,
+              "iqr_ms": 0.298,
+              "min_ms": 10.0568,
+              "max_ms": 11.0324
+            },
+            "boruvka": {
+              "median_ms": 9.6565,
+              "q1_ms": 9.3925,
+              "q3_ms": 9.7381,
+              "iqr_ms": 0.3456,
+              "min_ms": 8.9481,
+              "max_ms": 12.4662
+            }
+          }
+        }
+      ]
+    },
+    "dense": {
+      "label": "Đồ Thị Dày (Mật độ 50%, E ≈ 0.25·V²)",
+      "algorithms": [
+        "kruskal",
+        "lazy_prim",
+        "eager_prim",
+        "boruvka",
+        "array_prim"
+      ],
+      "entries": [
+        {
+          "V": 100,
+          "E": 2475,
+          "seed": 2100,
+          "mst_weight": 338.508013,
+          "algorithms": {
+            "kruskal": {
+              "median_ms": 0.238,
+              "q1_ms": 0.2311,
+              "q3_ms": 0.2842,
+              "iqr_ms": 0.0531,
+              "min_ms": 0.2102,
+              "max_ms": 0.3206
+            },
+            "lazy_prim": {
+              "median_ms": 0.9761,
+              "q1_ms": 0.9345,
+              "q3_ms": 1.0481,
+              "iqr_ms": 0.1136,
+              "min_ms": 0.8797,
+              "max_ms": 1.4285
+            },
+            "eager_prim": {
+              "median_ms": 0.3646,
+              "q1_ms": 0.336,
+              "q3_ms": 0.3904,
+              "iqr_ms": 0.0544,
+              "min_ms": 0.3222,
+              "max_ms": 0.6635
+            },
+            "boruvka": {
+              "median_ms": 2.1029,
+              "q1_ms": 2.0734,
+              "q3_ms": 2.1839,
+              "iqr_ms": 0.1105,
+              "min_ms": 1.9768,
+              "max_ms": 2.3397
+            },
+            "array_prim": {
+              "median_ms": 0.2685,
+              "q1_ms": 0.2639,
+              "q3_ms": 0.2917,
+              "iqr_ms": 0.0278,
+              "min_ms": 0.2529,
+              "max_ms": 0.3409
+            }
+          }
+        },
+        {
+          "V": 200,
+          "E": 9950,
+          "seed": 2200,
+          "mst_weight": 428.192741,
+          "algorithms": {
+            "kruskal": {
+              "median_ms": 1.0872,
+              "q1_ms": 1.0678,
+              "q3_ms": 1.2218,
+              "iqr_ms": 0.1539,
+              "min_ms": 1.0363,
+              "max_ms": 1.5273
+            },
+            "lazy_prim": {
+              "median_ms": 5.0339,
+              "q1_ms": 4.7608,
+              "q3_ms": 5.5627,
+              "iqr_ms": 0.8019,
+              "min_ms": 4.5392,
+              "max_ms": 5.7549
+            },
+            "eager_prim": {
+              "median_ms": 1.3251,
+              "q1_ms": 1.2283,
+              "q3_ms": 1.4754,
+              "iqr_ms": 0.247,
+              "min_ms": 1.087,
+              "max_ms": 1.9006
+            },
+            "boruvka": {
+              "median_ms": 9.3109,
+              "q1_ms": 9.185,
+              "q3_ms": 9.3986,
+              "iqr_ms": 0.2136,
+              "min_ms": 8.9183,
+              "max_ms": 9.6416
+            },
+            "array_prim": {
+              "median_ms": 1.1415,
+              "q1_ms": 1.0876,
+              "q3_ms": 1.2889,
+              "iqr_ms": 0.2013,
+              "min_ms": 1.0663,
+              "max_ms": 1.617
+            }
+          }
+        },
+        {
+          "V": 350,
+          "E": 30537,
+          "seed": 2350,
+          "mst_weight": 591.977714,
+          "algorithms": {
+            "kruskal": {
+              "median_ms": 4.6992,
+              "q1_ms": 4.5183,
+              "q3_ms": 4.9609,
+              "iqr_ms": 0.4427,
+              "min_ms": 4.3447,
+              "max_ms": 5.6381
+            },
+            "lazy_prim": {
+              "median_ms": 23.3134,
+              "q1_ms": 22.9863,
+              "q3_ms": 23.7235,
+              "iqr_ms": 0.7373,
+              "min_ms": 22.615,
+              "max_ms": 24.6043
+            },
+            "eager_prim": {
+              "median_ms": 7.1489,
+              "q1_ms": 6.938,
+              "q3_ms": 7.4397,
+              "iqr_ms": 0.5017,
+              "min_ms": 6.4681,
+              "max_ms": 7.7524
+            },
+            "boruvka": {
+              "median_ms": 33.8278,
+              "q1_ms": 33.5645,
+              "q3_ms": 34.4294,
+              "iqr_ms": 0.8649,
+              "min_ms": 32.5537,
+              "max_ms": 35.1783
+            },
+            "array_prim": {
+              "median_ms": 4.6453,
+              "q1_ms": 4.547,
+              "q3_ms": 4.9153,
+              "iqr_ms": 0.3683,
+              "min_ms": 4.3883,
+              "max_ms": 5.4659
+            }
+          }
+        },
+        {
+          "V": 500,
+          "E": 62375,
+          "seed": 2500,
+          "mst_weight": 750.332706,
+          "algorithms": {
+            "kruskal": {
+              "median_ms": 11.1349,
+              "q1_ms": 10.8214,
+              "q3_ms": 11.3475,
+              "iqr_ms": 0.5261,
+              "min_ms": 10.4254,
+              "max_ms": 11.8116
+            },
+            "lazy_prim": {
+              "median_ms": 55.3277,
+              "q1_ms": 54.9534,
+              "q3_ms": 56.2856,
+              "iqr_ms": 1.3322,
+              "min_ms": 53.7248,
+              "max_ms": 57.3669
+            },
+            "eager_prim": {
+              "median_ms": 18.2427,
+              "q1_ms": 17.6778,
+              "q3_ms": 18.5977,
+              "iqr_ms": 0.9199,
+              "min_ms": 17.1493,
+              "max_ms": 19.8139
+            },
+            "boruvka": {
+              "median_ms": 77.0407,
+              "q1_ms": 76.5489,
+              "q3_ms": 77.2514,
+              "iqr_ms": 0.7024,
+              "min_ms": 75.9909,
+              "max_ms": 77.8384
+            },
+            "array_prim": {
+              "median_ms": 12.9266,
+              "q1_ms": 12.7384,
+              "q3_ms": 13.0065,
+              "iqr_ms": 0.2681,
+              "min_ms": 12.62,
+              "max_ms": 13.6088
+            }
+          }
+        },
+        {
+          "V": 700,
+          "E": 122325,
+          "seed": 2700,
+          "mst_weight": 938.543508,
+          "algorithms": {
+            "kruskal": {
+              "median_ms": 25.5452,
+              "q1_ms": 25.4481,
+              "q3_ms": 25.8845,
+              "iqr_ms": 0.4364,
+              "min_ms": 24.9179,
+              "max_ms": 27.185
+            },
+            "lazy_prim": {
+              "median_ms": 119.8896,
+              "q1_ms": 118.4841,
+              "q3_ms": 120.314,
+              "iqr_ms": 1.8299,
+              "min_ms": 115.9886,
+              "max_ms": 122.1436
+            },
+            "eager_prim": {
+              "median_ms": 38.1772,
+              "q1_ms": 37.7234,
+              "q3_ms": 38.6666,
+              "iqr_ms": 0.9433,
+              "min_ms": 37.0315,
+              "max_ms": 42.4225
+            },
+            "boruvka": {
+              "median_ms": 154.4258,
+              "q1_ms": 153.6838,
+              "q3_ms": 155.2407,
+              "iqr_ms": 1.5569,
+              "min_ms": 151.8562,
+              "max_ms": 156.4575
+            },
+            "array_prim": {
+              "median_ms": 27.4462,
+              "q1_ms": 27.284,
+              "q3_ms": 27.7091,
+              "iqr_ms": 0.4251,
+              "min_ms": 26.9309,
+              "max_ms": 28.6348
+            }
+          }
+        }
+      ]
+    }
+  }
+}
