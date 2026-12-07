@@ -982,7 +982,8 @@ mst_edges = []
           <button class="code-tab-btn" data-lc-algo="kruskal" aria-pressed="false">Kruskal DSU</button>
           <button class="code-tab-btn" data-lc-algo="boruvka" aria-pressed="false">Borůvka DSU</button>
         </div>
-        <button class="algo-action-btn" type="button" data-code-toggle aria-controls="lcCodePanel" aria-expanded="true">Ẩn mã</button>
+        <button class="algo-action-btn" type="button" data-code-toggle data-show-label="Mở đáp án"
+          data-hide-label="Ẩn đáp án" aria-controls="lcCodePanel" aria-expanded="false">Mở đáp án</button>
       </div>
 
       <div class="grid-2 lc-studio">
@@ -1027,7 +1028,7 @@ mst_edges = []
         </div>
 
         <!-- Right: Interactive 4-Tab Line-by-Line Python Code Runner -->
-        <div class="card lc-code-panel" id="lcCodePanel">
+        <div class="card lc-code-panel" id="lcCodePanel" hidden>
           <div class="lc-code-heading">
             <h3>Mã Python</h3>
             <div class="lc-code-actions">

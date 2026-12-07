@@ -211,7 +211,9 @@ function setupEventListeners() {
     bindOnce(button, () => {
       panel.hidden = !panel.hidden;
       button.setAttribute('aria-expanded', String(!panel.hidden));
-      button.textContent = panel.hidden ? 'Hiện mã' : 'Ẩn mã';
+      button.textContent = panel.hidden
+        ? (button.dataset.showLabel || 'Hiện mã')
+        : (button.dataset.hideLabel || 'Ẩn mã');
       if (!panel.hidden) {
         if (state.currentSlide === 9) window.renderCurrentStep?.();
         if (state.currentSlide === 11) window.renderLeetCodeStep?.();

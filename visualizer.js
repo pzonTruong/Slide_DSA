@@ -93,7 +93,7 @@ const ALGO_CONFIGS = {
     id: 'boruvka',
     name: 'Thuật toán Borůvka (Khử song song)',
     category: '08 / Trực quan hóa & Mô phỏng tương tác',
-    description: 'Mỗi cụm chọn cạnh nhẹ nhất nối ra ngoài, sau đó các cụm gộp lại.',
+    description: 'Mỗi cụm chọn cạnh nhẹ nhất để hợp nhất.',
     timeComp: 'O(E log V)',
     spaceComp: 'O(V + E)',
     filename: 'boruvka_mst.py - Python',
@@ -932,7 +932,7 @@ function buildBoruvkaSteps() {
       cheapestEdges: round2Cheapest,
       clusterRoots: { ...parent }
     },
-    narrative: `Sau Vòng 1 còn 2 cụm: Cụm A {W01, D01} và Cụm B {H01, D02, W02, W03}. Cạnh nội cụm H01 ↔ W02 (14.5 km) bị bỏ qua ngay tại điều kiện find(u) != find(v). Giữa các cầu nối hai cụm, cả hai đều chọn tuyến W01 ↔ W02 (7.2 km) vì nhẹ hơn tuyến W03 ↔ D01 (12.0 km).`
+    narrative: `Còn 2 cụm. Bỏ cạnh nội cụm H01–W02; cả hai cùng chọn cầu nhẹ nhất W01–W02 (7.2 km), thay vì W03–D01 (12.0 km).`
   });
 
   // Union round 2
